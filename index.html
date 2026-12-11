@@ -1,532 +1,339 @@
-<!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Azwa Luwu — Portofolio</title>
-  
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            'dark-bg': '#121316',
-            'accent-cream': '#C8BAA9',
-            'accent-taupe': '#A49382',
-            'accent-gold': '#B6947D',
-            'dark-brown': '#54473C',
-            'sub-brown': '#7A6D60',
-          },
-          animation: {
-            'spin-slow': 'spinRing 4s linear infinite',
-            'spin-slow-reverse': 'spinRing 6s linear infinite reverse',
-            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
-            'bounce-down': 'bounceDown 2s ease-in-out infinite',
-            'float-orb-forward': 'floatOrb 12s ease-in-out infinite',
-            'float-orb-reverse': 'floatOrb 15s ease-in-out infinite reverse',
-          },
-          keyframes: {
-            spinRing: {
-              'to': { transform: 'rotate(360deg)' }
-            },
-            pulseGlow: {
-              '0%, 100%': { opacity: '0.5', transform: 'scale(1)' },
-              '50%': { opacity: '1', transform: 'scale(1.05)' }
-            },
-            bounceDown: {
-              '0%, 100%': { transform: 'translateX(-50%) translateY(0)' },
-              '50%': { transform: 'translateX(-50%) translateY(8px)' }
-            },
-            floatOrb: {
-              '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
-              '33%': { transform: 'translate(30px, -20px) scale(1.05)' },
-              '66%': { transform: 'translate(-20px, 15px) scale(0.95)' }
-            }
-          }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Azwa Luwu | NOC technician and IT systems administrator</title>
+<meta name="description" content="Portfolio of Azwa Luwu, NOC technician and IT systems administrator in Padang, Indonesia. MikroTik, FTTH, Proxmox, Linux and server administration.">
+<meta property="og:title" content="Azwa Luwu | NOC technician and IT systems administrator">
+<meta property="og:description" content="MikroTik, FTTH, Proxmox, Linux and server administration in Padang, Indonesia.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://azwaluwu.github.io/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: 'var(--bg)', surface: 'var(--surface)', ink: 'var(--ink)', muted: 'var(--muted)',
+          line: 'var(--line)', accent: 'var(--accent)', 'accent-ink': 'var(--accent-ink)',
+          soft: 'var(--soft)', ok: 'var(--ok)'
+        },
+        fontFamily: {
+          display: ['"Bricolage Grotesque"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          sans: ['"IBM Plex Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
         }
       }
     }
-  </script>
-
-  <style type="text/css">
-    /* Masking & Conic Gradient khusus untuk Photo Ring karena butuh properti non-Tailwind standar */
-    .conic-ring {
-      background: conic-gradient(from 0deg, #B6947D, #A49382, #C8BAA9, #B6947D);
-      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #fff calc(100% - 2px));
-      mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #fff calc(100% - 2px));
+  };
+</script>
+<style>
+  /* Layout: sticky name bar, split hero (intro left, rack-style status panel right), then stacked sections with a narrow label column on desktop. */
+  :root {
+    --bg: #EDF1F5;
+    --surface: #FFFFFF;
+    --ink: #101C28;
+    --muted: #4F5E6D;
+    --line: #D3DBE4;
+    --accent: #1F43C9;
+    --accent-ink: #FFFFFF;
+    --soft: #E1E8FB;
+    --ok: #12945A;
+    --bar-before: #8B98A6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0C1218; --surface: #141C25; --ink: #E7EDF3; --muted: #9AA8B6; --line: #26323E;
+      --accent: #7C95FF; --accent-ink: #0C1218; --soft: #1B2542; --ok: #3DD68C; --bar-before: #55636F;
+      color-scheme: dark;
     }
-    .conic-ring-pulse {
-      background: conic-gradient(from 0deg, transparent, rgba(182,148,125,0.15), transparent, rgba(164,147,130,0.1), transparent);
-      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #fff calc(100% - 7px));
-      mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #fff calc(100% - 7px));
-    }
-    
-    /* Menghilangkan elemen tertentu saat dicetak */
-    @media print {
-      .no-print { display: none !important; }
-      body { background: #fff !important; color: #000 !important; }
-    }
-  </style>
-
-  <script src="https://platform.linkedin.com/badges/js/profile.js" async defer type="text/javascript"></script>
+  }
+  :root[data-theme="dark"] {
+    --bg: #0C1218; --surface: #141C25; --ink: #E7EDF3; --muted: #9AA8B6; --line: #26323E;
+    --accent: #7C95FF; --accent-ink: #0C1218; --soft: #1B2542; --ok: #3DD68C; --bar-before: #55636F;
+    color-scheme: dark;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+    z-index: 30; background: var(--bg);
+  }
+  h1, h2, h3 { font-family: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif; text-wrap: balance; letter-spacing: -0.02em; }
+  .wrap { max-width: 72rem; margin-inline: auto; }
+  .topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .ic { width: 1.1em; height: 1.1em; flex: none; }
+  .btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .5rem 1rem; border-radius: .5rem; font-weight: 500; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; transition: border-color .15s, background .15s; }
+  .btn:hover { border-color: var(--accent); }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn-primary:hover { filter: brightness(1.08); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: .375rem; }
+  .nav a { padding: .5rem .5rem; color: var(--muted); border-radius: .375rem; }
+  .nav a:hover { color: var(--ink); }
+  .led { width: .6rem; height: .6rem; border-radius: 999px; background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); flex: none; }
+  .rack { background: var(--surface); border: 1px solid var(--line); border-radius: .75rem; overflow: hidden; }
+  .rack-row { display: grid; grid-template-columns: auto 1fr auto; gap: .75rem; align-items: center; padding: .85rem 1rem; border-top: 1px solid var(--line); min-width: 0; }
+  .rack-row:first-child { border-top: 0; }
+  .track { height: .65rem; background: var(--line); border-radius: 2px; position: relative; overflow: hidden; }
+  .fill-before { position: absolute; inset: 0 auto 0 0; background: var(--bar-before); }
+  .fill-after { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
+  .fill-range { position: absolute; inset: 0 auto 0 0; background: repeating-linear-gradient(45deg, var(--accent) 0 3px, transparent 3px 6px); }
+  .chip { display: inline-flex; align-items: center; min-height: 36px; padding: .25rem .75rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: .9rem; }
+  .tab { min-height: 44px; padding: .35rem .9rem; border-radius: .5rem; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; font-weight: 500; }
+  .tab[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .job { border-left: 2px solid var(--line); padding-left: 1.25rem; position: relative; }
+  .job::before { content: ""; position: absolute; left: -6px; top: .55rem; width: 10px; height: 10px; border-radius: 999px; background: var(--accent); }
+  .job.past::before { background: var(--bar-before); }
+  .job ul { list-style: none; padding: 0; display: grid; gap: .6rem; }
+  .job li { position: relative; padding-left: 1rem; max-width: 68ch; }
+  .job li::before { content: ""; position: absolute; left: 0; top: .7em; width: .4rem; height: 2px; background: var(--muted); }
+  .section-grid { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 900px) { .section-grid { grid-template-columns: 13rem minmax(0, 1fr); gap: 3rem; } }
+  .label-col { position: static; }
+  @media (min-width: 900px) { .label-col { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 5rem); align-self: start; } }
+  .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  [hidden] { display: none !important; }
+  :root { color-scheme: light; }
+</style>
 </head>
-<body class="bg-dark-bg text-accent-cream font-sans leading-relaxed min-h-screen relative overflow-x-hidden selection:bg-accent-gold selection:text-dark-bg">
-
-  <!-- ═══ FUTURISTIC GRID OVERLAY ═══ -->
-  <div class="no-print fixed inset-0 z-[-1] pointer-events-none" 
-       style="background-image: linear-gradient(rgba(182,148,125,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(182,148,125,0.03) 1px, transparent 1px); background-size: 60px 60px;">
+<body>
+<header class="topbar">
+  <div class="wrap flex items-center justify-between gap-3 py-2">
+    <a href="#top" class="font-display font-bold text-lg tracking-tight">Azwa Luwu</a>
+    <nav class="nav hidden md:flex items-center gap-1 text-sm" aria-label="Sections">
+      <a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
+    </nav>
+    <button id="themeBtn" class="btn" type="button" aria-label="Switch between light and dark theme">
+      <i data-lucide="sun-moon" class="ic"></i><span class="hidden sm:inline">Theme</span>
+    </button>
   </div>
+</header>
 
-  <!-- ═══ HEADER ═══ -->
-  <header class="relative min-h-screen flex items-center justify-center text-center px-4 py-20 overflow-hidden bg-dark-bg"
-          style="background-image: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(182,148,125,0.12) 0%, transparent 70%), radial-gradient(ellipse 60% 50% at 80% 80%, rgba(164,147,130,0.08) 0%, transparent 60%);">
-    
-    <!-- Floating Glowing Orbs -->
-    <div class="no-print absolute w-[500px] h-[500px] rounded-full bg-[radial-gradient(circle,rgba(182,148,125,0.06)_0%,transparent_70%)] -top-[100px] -left-[100px] animate-float-orb-forward pointer-events-none"></div>
-    <div class="no-print absolute w-[400px] h-[400px] rounded-full bg-[radial-gradient(circle,rgba(164,147,130,0.05)_0%,transparent_70%)] -bottom-[80px] -right-[80px] animate-float-orb-reverse pointer-events-none"></div>
-
-    <div class="max-w-[1000px] mx-auto px-6 relative z-10">
-      
-      <!-- Photo Wrapper -->
-      <div class="relative w-[180px] h-[180px] mx-auto mb-7 z-[1]">
-        <div class="absolute -inset-[20px] rounded-full bg-[radial-gradient(circle,rgba(182,148,125,0.08)_0%,transparent_70%)] animate-pulse-glow"></div>
-        <div class="conic-ring-pulse absolute -inset-[12px] rounded-full animate-spin-slow-reverse"></div>
-        <div class="conic-ring absolute -inset-[4px] rounded-full animate-spin-slow"></div>
-        <div class="w-[180px] h-[180px] rounded-full overflow-hidden relative z-[2] shadow-[0_0_40px_rgba(182,148,125,0.2)]">
-          <img src="profile.jpg" alt="Azwa Luwu" class="w-full h-full object-cover" />
-        </div>
-      </div>
-
-      <h1 class="text-[3rem] font-black tracking-tight mb-2 bg-gradient-to-br from-accent-cream to-accent-taupe bg-clip-text text-transparent">Azwa Luwu</h1>
-      <div class="text-base text-sub-brown mb-7">Padang, Sumatera Barat, Indonesia</div>
-
-      <div class="flex justify-center gap-3 flex-wrap text-[0.88rem]">
-        <a href="#" onclick="openEmailModal(event)" class="text-accent-cream inline-flex items-center gap-1.5 px-[18px] py-2 border border-white/5 rounded-[10px] bg-white/[0.04] backdrop-blur-[12px] hover:bg-accent-gold/15 hover:border-accent-gold/40 hover:shadow-[0_0_20px_rgba(182,148,125,0.15)] hover:no-underline transition duration-250">✉️ Email</a>
-        <a href="#" onclick="openWaModal(event)" class="text-accent-cream inline-flex items-center gap-1.5 px-[18px] py-2 border border-white/5 rounded-[10px] bg-white/[0.04] backdrop-blur-[12px] hover:bg-accent-gold/15 hover:border-accent-gold/40 hover:shadow-[0_0_20px_rgba(182,148,125,0.15)] hover:no-underline transition duration-250">💬 WhatsApp</a>
-        <a href="https://linkedin.com/in/azwa-luwu-4849033a3/" target="_blank" class="text-accent-cream inline-flex items-center gap-1.5 px-[18px] py-2 border border-white/5 rounded-[10px] bg-white/[0.04] backdrop-blur-[12px] hover:bg-accent-gold/15 hover:border-accent-gold/40 hover:shadow-[0_0_20px_rgba(182,148,125,0.15)] hover:no-underline transition duration-250">💼 LinkedIn</a>
-        <a href="https://github.com/AZWALUWU" target="_blank" class="text-accent-cream inline-flex items-center gap-1.5 px-[18px] py-2 border border-white/5 rounded-[10px] bg-white/[0.04] backdrop-blur-[12px] hover:bg-accent-gold/15 hover:border-accent-gold/40 hover:shadow-[0_0_20px_rgba(182,148,125,0.15)] hover:no-underline transition duration-250">🐙 GitHub</a>
-        <a href="https://agendaprestasi.web.id" target="_blank" class="text-accent-cream inline-flex items-center gap-1.5 px-[18px] py-2 border border-white/5 rounded-[10px] bg-white/[0.04] backdrop-blur-[12px] hover:bg-accent-gold/15 hover:border-accent-gold/40 hover:shadow-[0_0_20px_rgba(182,148,125,0.15)] hover:no-underline transition duration-250">🌐 Agenda Prestasi</a>
-      </div>
-    </div>
-
-    <!-- Scroll Indicator -->
-    <div class="no-print absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-dark-brown text-[0.75rem] tracking-widest uppercase animate-bounce-down">
-      <span>scroll</span>
-      <div class="w-[18px] h-[18px] border-r-2 border-b-2 border-dark-brown rotate-45"></div>
-    </div>
-  </header>
-
-  <!-- Content Container wrapper -->
-  <div class="max-w-[1000px] mx-auto px-6 space-y-16">
-
-    <!-- ═══ RINGKASAN ═══ -->
-    <section id="ringkasan" class="scroll-mt-6 py-16">
-      <h2 class="text-[1.35rem] font-bold mb-7 flex items-center gap-2.5 text-accent-cream after:content-[''] after:flex-1 after:h-[1px] after:bg-gradient-to-r after:from-accent-gold/30 after:to-transparent">
-        <span class="text-accent-gold">//</span> Ringkasan Profesional
-      </h2>
-      <p class="text-[1.05rem] text-accent-taupe leading-relaxed max-w-[800px]">
-        Profesional IT dengan pengalaman 4+ tahun dalam infrastruktur jaringan, administrasi sistem, dan operasional IT.
-        Memiliki fondasi kuat di bidang hardware (krimping RJ45, terminasi fiber optik, deployment OLT) dan software
-        (administrasi Linux/Windows, Bash scripting, troubleshooting sistem). Linux (Pop OS, Xubuntu) sebagai daily driver;
-        mengenal Windows sejak SD. Berpengalaman dalam arsitektur sistem untuk aplikasi serverless production — termasuk
-        pemodelan database, strategi caching, dan kontrol akses berbasis peran.
-        <br/><br/>
-        <span class="block mt-4 p-[12px_16px] bg-accent-gold/5 border-l-2 border-accent-gold rounded-r-[10px] text-[0.88rem] text-accent-cream">
-          <strong>Etos kerja:</strong> Kerjakan semua yang bisa dikerjakan hari itu sampai selesai, pekerjaan adalah utama.
-        </span>
+<main id="top" class="wrap">
+  <!-- Hero -->
+  <section class="grid gap-8 lg:gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] items-start py-10 md:py-16">
+    <div class="min-w-0">
+      <p class="inline-flex items-center gap-2 text-muted text-sm"><i data-lucide="map-pin" class="ic"></i>Padang, West Sumatra, Indonesia</p>
+      <h1 class="mt-3 text-5xl sm:text-6xl font-extrabold leading-[1.02]">Azwa Luwu</h1>
+      <p class="mt-2 text-xl sm:text-2xl font-display font-medium text-accent">NOC technician and IT systems administrator</p>
+      <p class="mt-5 text-lg text-muted max-w-[56ch]">
+        I configure MikroTik routers for fiber-to-the-home business clients, keep Proxmox, Linux and Windows servers running, and set up school computer labs in Padang. Most of my work is turning slow manual setups into repeatable ones.
       </p>
-    </section>
-
-    <!-- ═══ KOMPETENSI ═══ -->
-    <section id="kompetensi" class="scroll-mt-6 py-16">
-      <h2 class="text-[1.35rem] font-bold mb-7 flex items-center gap-2.5 text-accent-cream after:content-[''] after:flex-1 after:h-[1px] after:bg-gradient-to-r after:from-accent-gold/30 after:to-transparent">
-        <span class="text-accent-gold">//</span> Kompetensi Inti
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        
-        <!-- Jaringan -->
-        <div class="bg-white/[0.03] border border-white/[0.06] rounded-[14px] p-[22px] hover:border-accent-gold/25 hover:bg-white/[0.05] hover:shadow-[0_0_30px_rgba(182,148,125,0.05)] transition duration-250">
-          <h3 class="text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-accent-gold mb-2.5">Jaringan & Infrastruktur</h3>
-          <p class="text-[0.9rem] text-accent-taupe leading-relaxed mb-2.5">MikroTik RouterOS, PPPoE Server, VLAN, OLT/ONT, FTTH, Fiber Optic Termination, RJ45 Crimping, Routing & NAT, Firewall, Bandwidth Management, Monitoring Jaringan</p>
-          <div class="flex flex-wrap gap-1.5 mt-2.5">
-            <span class="bg-accent-gold/10 text-accent-cream text-[0.78rem] px-2.5 py-0.5 rounded-md border border-accent-gold/12">Linux Server</span>
-            <span class="bg-accent-gold/10 text-accent-cream text-[0.78rem] px-2.5 py-0.5 rounded-md border border-accent-gold/12">Bash Scripting</span>
-            <span class="bg-accent-gold/10 text-accent-cream text-[0.78rem] px-2.5 py-0.5 rounded-md border border-accent-gold/12">WinBox</span>
-          </div>
-        </div>
-
-        <!-- Cloud & DevOps -->
-        <div class="bg-white/[0.03] border border-white/[0.06] rounded-[14px] p-[22px] hover:border-accent-gold/25 hover:bg-white/[0.05] hover:shadow-[0_0_30px_rgba(182,148,125,0.05)] transition duration-250">
-          <h3 class="text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-accent-gold mb-2.5">Cloud & DevOps</h3>
-          <p class="text-[0.9rem] text-accent-taupe leading-relaxed mb-2.5">Cloudflare Workers, Supabase (PostgreSQL, RLS, Auth), AWS (EC2, S3, VPC, IAM), Docker, Terraform, GitHub Actions, CI/CD</p>
-          <div class="flex flex-wrap gap-1.5 mt-2.5">
-            <span class="bg-accent-gold/10 text-accent-cream text-[0.78rem] px-2.5 py-0.5 rounded-md border border-accent-gold/12">Docker</span>
-            <span class="bg-accent-gold/10 text-accent-cream text-[0.78rem] px-2.5 py-0.5 rounded-md border border-accent-gold/12">Terraform</span>
-            <span class="bg-accent-gold/10 text-accent-cream text-[0.78rem] px-2.5 py-0.5 rounded-md border border-accent-gold/12">GitHub Actions</span>
-            <span class="bg-accent-gold/10 text-accent-cream text-[0.78rem] px-2.5 py-0.5 rounded-md border border-accent-gold/12">Grafana</span>
-            <span class="bg-accent-gold/10 text-accent-cream text-[0.78rem] px-2.5 py-0.5 rounded-md border border-accent-gold/12">Prometheus</span>
-          </div>
-        </div>
-
-        <!-- System Design -->
-        <div class="bg-white/[0.03] border border-white/[0.06] rounded-[14px] p-[22px] hover:border-accent-gold/25 hover:bg-white/[0.05] hover:shadow-[0_0_30px_rgba(182,148,125,0.05)] transition duration-250">
-          <h3 class="text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-accent-gold mb-2.5">System Design & Pemrograman</h3>
-          <p class="text-[0.9rem] text-accent-taupe leading-relaxed mb-2.5">Arsitektur Serverless, Strategi Caching Edge, Pemodelan Database, Desain RBAC, Arsitektur Keamanan</p>
-          <div class="flex flex-wrap gap-1.5 mt-2.5">
-            <span class="bg-accent-gold/10 text-accent-cream text-[0.78rem] px-2.5 py-0.5 rounded-md border border-accent-gold/12">HTML</span>
-            <span class="bg-accent-gold/10 text-accent-cream text-[0.78rem] px-2.5 py-0.5 rounded-md border border-accent-gold/12">CSS</span>
-            <span class="bg-accent-gold/10 text-accent-cream text-[0.78rem] px-2.5 py-0.5 rounded-md border border-accent-gold/12">JavaScript</span>
-            <span class="bg-accent-gold/10 text-accent-cream text-[0.78rem] px-2.5 py-0.5 rounded-md border border-accent-gold/12">Python</span>
-            <span class="bg-accent-gold/10 text-accent-cream text-[0.78rem] px-2.5 py-0.5 rounded-md border border-accent-gold/12">SQL</span>
-          </div>
-        </div>
-
-        <!-- Tools & OS -->
-        <div class="bg-white/[0.03] border border-white/[0.06] rounded-[14px] p-[22px] hover:border-accent-gold/25 hover:bg-white/[0.05] hover:shadow-[0_0_30px_rgba(182,148,125,0.05)] transition duration-250">
-          <h3 class="text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-accent-gold mb-2.5">Tools & OS</h3>
-          <p class="text-[0.9rem] text-accent-taupe leading-relaxed mb-2.5">Linux (Pop OS, Xubuntu — daily driver), Windows (sejak SD)</p>
-          <div class="flex flex-wrap gap-1.5 mt-2.5">
-            <span class="bg-accent-gold/10 text-accent-cream text-[0.78rem] px-2.5 py-0.5 rounded-md border border-accent-gold/12">VS Code</span>
-            <span class="bg-accent-gold/10 text-accent-cream text-[0.78rem] px-2.5 py-0.5 rounded-md border border-accent-gold/12">Git</span>
-            <span class="bg-accent-gold/10 text-accent-cream text-[0.78rem] px-2.5 py-0.5 rounded-md border border-accent-gold/12">Excel</span>
-            <span class="bg-accent-gold/10 text-accent-cream text-[0.78rem] px-2.5 py-0.5 rounded-md border border-accent-gold/12">WinBox</span>
-          </div>
-        </div>
-
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/azwa-luwu" target="_blank" rel="noopener"><i data-lucide="linkedin" class="ic"></i>LinkedIn</a>
+        <a class="btn" href="https://github.com/AZWALUWU" target="_blank" rel="noopener"><i data-lucide="github" class="ic"></i>GitHub</a>
+        <button class="btn" type="button" id="copyEmailTop"><i data-lucide="copy" class="ic"></i><span>Copy email</span></button>
+        <a class="btn" href="#experience"><i data-lucide="arrow-down" class="ic"></i>See experience</a>
       </div>
-    </section>
-
-    <!-- ═══ PENGALAMAN ═══ -->
-    <section id="pengalaman" class="scroll-mt-6 py-16">
-      <h2 class="text-[1.35rem] font-bold mb-7 flex items-center gap-2.5 text-accent-cream after:content-[''] after:flex-1 after:h-[1px] after:bg-gradient-to-r after:from-accent-gold/30 after:to-transparent">
-        <span class="text-accent-gold">//</span> Pengalaman Profesional
-      </h2>
-
-      <div class="space-y-9">
-        
-        <!-- Freelance -->
-        <div class="bg-white/[0.02] border border-white/[0.05] rounded-[14px] p-7 hover:border-accent-gold/20 hover:shadow-[0_0_30px_rgba(182,148,125,0.03)] transition duration-250">
-          <div class="flex justify-between items-baseline flex-wrap gap-1 mb-1">
-            <h3 class="text-[1.1rem] font-bold text-accent-cream">Network &amp; Infrastructure Engineer</h3>
-            <span class="text-[0.82rem] text-sub-brown font-mono">Feb 2022 – Sekarang</span>
-          </div>
-          <div class="text-[0.88rem] text-accent-gold mb-3.5">Self Employed · Freelance — Sumatera Barat</div>
-          <ul class="space-y-1.5 mb-3.5 text-[0.9rem] text-accent-taupe">
-            <li class="relative pl-5 before:content-['→'] before:absolute before:left-0 before:text-accent-gold"><strong>Hardware & kabel:</strong> Membuat dan men-terminasi kabel Ethernet RJ45, menerapkan koneksi fiber optik (OLT/ONT), merawat infrastruktur jaringan fisik end-to-end</li>
-            <li class="relative pl-5 before:content-['→'] before:absolute before:left-0 before:text-accent-gold">Merancang dan merawat topologi jaringan untuk ISP dan RT/RW Net yang melayani banyak pelanggan</li>
-            <li class="relative pl-5 before:content-['→'] before:absolute before:left-0 before:text-accent-gold">Mengonfigurasi MikroTik RouterOS: dynamic routing, firewall, NAT, bandwidth shaping, PPPoE server, VLAN segmentation</li>
-            <li class="relative pl-5 before:content-['→'] before:absolute before:left-0 before:text-accent-gold">Menerapkan dan mengelola perangkat OLT/ONT untuk konektivitas fiber-to-the-home</li>
-            <li class="relative pl-5 before:content-['→'] before:absolute before:left-0 before:text-accent-gold">Membangun sistem monitoring jaringan untuk visibilitas uptime dan deteksi insiden</li>
-            <li class="relative pl-5 before:content-['→'] before:absolute before:left-0 before:text-accent-gold">Mengelola server Linux untuk layanan jaringan, autentikasi pelanggan, dan sistem billing</li>
-            <li class="relative pl-5 before:content-['→'] before:absolute before:left-0 before:text-accent-gold">Menulis skrip Bash untuk otomatisasi operasi rutin, analisis log, dan backup</li>
-          </ul>
-          <div class="p-[12px_16px] bg-accent-gold/5 border-l-2 border-accent-gold rounded-r-[10px] text-[0.88rem] text-accent-cream">
-            <strong>Etos kerja:</strong> Menyelesaikan tugas harian hingga tuntas — gangguan jaringan, instalasi baru, dan permintaan klien diselesaikan di hari yang sama. Mengutamakan stabilitas operasional dan kepuasan pelanggan.
-          </div>
-        </div>
-
-        <!-- Intern -->
-        <div class="bg-white/[0.02] border border-white/[0.05] rounded-[14px] p-7 hover:border-accent-gold/20 hover:shadow-[0_0_30px_rgba(182,148,125,0.03)] transition duration-250">
-          <div class="flex justify-between items-baseline flex-wrap gap-1 mb-1">
-            <h3 class="text-[1.1rem] font-bold text-accent-cream">Data Analyst Intern</h3>
-            <span class="text-[0.82rem] text-sub-brown font-mono">Agu 2024 – Jan 2025</span>
-          </div>
-          <div class="text-[0.88rem] text-accent-gold mb-3.5">PT. Global One Solusindo</div>
-          <ul class="space-y-1.5 mb-3.5 text-[0.9rem] text-accent-taupe">
-            <li class="relative pl-5 before:content-['→'] before:absolute before:left-0 before:text-accent-gold">Melakukan pembersihan dan validasi data pada dataset operasional</li>
-            <li class="relative pl-5 before:content-['→'] before:absolute before:left-0 before:text-accent-gold">Menghasilkan laporan performa bisnis mingguan untuk tinjauan manajemen</li>
-            <li class="relative pl-5 before:content-['→'] before:absolute before:left-0 before:text-accent-gold">Menulis query SQL untuk ekstraksi dan agregasi data</li>
-          </ul>
-          <div class="p-[12px_16px] bg-accent-gold/5 border-l-2 border-accent-gold rounded-r-[10px] text-[0.88rem] text-accent-cream">
-            <strong>Etos kerja:</strong> Memastikan semua laporan mingguan selesai dan dikirim tepat waktu. Bertanggung jawab penuh atas akurasi data — cross-check angka sebelum submit.
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ═══ PROYEK ═══ -->
-    <section id="proyek" class="scroll-mt-6 py-16">
-      <h2 class="text-[1.35rem] font-bold mb-7 flex items-center gap-2.5 text-accent-cream after:content-[''] after:flex-1 after:h-[1px] after:bg-gradient-to-r after:from-accent-gold/30 after:to-transparent">
-        <span class="text-accent-gold">//</span> Proyek
-      </h2>
-
-      <div class="space-y-6">
-        
-        <!-- Agenda Prestasi -->
-        <div class="bg-white/[0.02] border border-white/[0.06] rounded-[14px] p-7 hover:border-accent-gold/30 hover:bg-white/[0.04] hover:shadow-[0_0_40px_rgba(182,148,125,0.05)] transition duration-300">
-          <h3 class="text-[1.15rem] font-bold text-accent-cream mb-0.5">Agenda Prestasi — Platform SaaS Serverless</h3>
-          <div class="text-[0.82rem] text-accent-gold mb-3">System Design, Cloud Architecture, Database Modeling</div>
-          <p class="text-[0.9rem] text-accent-taupe mb-3 leading-relaxed">
-            Platform pencarian beasiswa, kompetisi, dan event untuk pelajar Indonesia.
-            <em class="block text-accent-taupe mt-1 text-[0.85rem]">(Dikembangkan dengan bantuan AI — saya memegang penuh system design dan arsitektur.)</em>
-          </p>
-          <ul class="space-y-1 text-[0.86rem] text-accent-taupe mb-3">
-            <li class="relative pl-5 before:content-['▹'] before:absolute before:left-0 before:text-accent-gold"><strong>Merancang</strong> arsitektur serverless di Cloudflare Workers dengan edge caching (KV) dan React SSR via TanStack Start</li>
-            <li class="relative pl-5 before:content-['▹'] before:absolute before:left-0 before:text-accent-gold"><strong>Mendesain</strong> skema PostgreSQL dengan Row-Level Security untuk posts, bookmarks, dan user roles</li>
-            <li class="relative pl-5 before:content-['▹'] before:absolute before:left-0 before:text-accent-gold"><strong>Mendesain</strong> strategi caching multi-layer (KV cache 5 menit, cache-bypass untuk search/filter)</li>
-            <li class="relative pl-5 before:content-['▹'] before:absolute before:left-0 before:text-accent-gold"><strong>Mendesain</strong> model auth dua lapis: RLS database + permission helpers dengan hierarki public/admin/super_admin</li>
-            <li class="relative pl-5 before:content-['▹'] before:absolute before:left-0 before:text-accent-gold"><strong>Mengimplementasikan</strong> rate limiting (60 req/menit/IP), sanitasi HTML, dan arsitektur keamanan</li>
-            <li class="relative pl-5 before:content-['▹'] before:absolute before:left-0 before:text-accent-gold"><strong>Menerapkan dan merawat</strong> SaaS production live yang melayani pelajar Indonesia</li>
-          </ul>
-          <p class="text-[0.86rem] text-sub-brown italic mb-2.5">
-            Mencakup: content management system, halaman publik dengan SEO/PWA, admin dashboard dengan CRUD + analytics.
-          </p>
-          <div class="flex flex-wrap gap-1.5 mt-2 mb-3.5">
-            <span class="bg-accent-gold/8 text-accent-cream text-[0.76rem] px-2.5 py-0.5 rounded-md border border-accent-gold/12">Cloudflare Workers</span>
-            <span class="bg-accent-gold/8 text-accent-cream text-[0.76rem] px-2.5 py-0.5 rounded-md border border-accent-gold/12">TanStack Start</span>
-            <span class="bg-accent-gold/8 text-accent-cream text-[0.76rem] px-2.5 py-0.5 rounded-md border border-accent-gold/12">React 19</span>
-            <span class="bg-accent-gold/8 text-accent-cream text-[0.76rem] px-2.5 py-0.5 rounded-md border border-accent-gold/12">Supabase</span>
-            <span class="bg-accent-gold/8 text-accent-cream text-[0.76rem] px-2.5 py-0.5 rounded-md border border-accent-gold/12">PostgreSQL</span>
-            <span class="bg-accent-gold/8 text-accent-cream text-[0.76rem] px-2.5 py-0.5 rounded-md border border-accent-gold/12">Cloudflare KV</span>
-            <span class="bg-accent-gold/8 text-accent-cream text-[0.76rem] px-2.5 py-0.5 rounded-md border border-accent-gold/12">Sentry</span>
-            <span class="bg-accent-gold/8 text-accent-cream text-[0.76rem] px-2.5 py-0.5 rounded-md border border-accent-gold/12">PostHog</span>
-            <span class="bg-accent-gold/8 text-accent-cream text-[0.76rem] px-2.5 py-0.5 rounded-md border border-accent-gold/12">Tailwind CSS</span>
-          </div>
-          <a class="inline-block mt-2.5 text-[0.88rem] font-medium text-accent-gold hover:underline" href="https://agendaprestasi.web.id" target="_blank">🔗 Kunjungi situs →</a>
-        </div>
-
-        <!-- Cloud Roadmap -->
-        <div class="bg-white/[0.02] border border-white/[0.06] rounded-[14px] p-7 hover:border-accent-gold/30 hover:bg-white/[0.04] hover:shadow-[0_0_40px_rgba(182,148,125,0.05)] transition duration-300">
-          <h3 class="text-[1.15rem] font-bold text-accent-cream mb-0.5">Cloud Engineering Roadmap — 70 Proyek Hands-On</h3>
-          <div class="text-[0.82rem] text-accent-gold mb-3">Mandiri · Portofolio Publik</div>
-          <p class="text-[0.9rem] text-accent-taupe mb-3 leading-relaxed">
-            Kurikulum hands-on terstruktur — 70 proyek cloud engineering dibangun dari nol, didokumentasikan dengan diagram arsitektur, dan dipublikasikan di GitHub.
-          </p>
-          <ul class="space-y-1 text-[0.86rem] text-accent-taupe mb-3">
-            <li class="relative pl-5 before:content-['▹'] before:absolute before:left-0 before:text-accent-gold">Administrasi Linux, AWS, Docker, Kubernetes, Terraform, CI/CD, Prometheus/Grafana, cloud security</li>
-            <li class="relative pl-5 before:content-['▹'] before:absolute before:left-0 before:text-accent-gold">Setiap proyek menyertakan diagram arsitektur dan konfigurasi siap produksi</li>
-            <li class="relative pl-5 before:content-['▹'] before:absolute before:left-0 before:text-accent-gold">Dibangun dengan metodologi dokumentasi-first</li>
-          </ul>
-          <a class="inline-block mt-2.5 text-[0.88rem] font-medium text-accent-gold hover:underline" href="https://github.com/AZWALUWU" target="_blank">🐙 Lihat di GitHub →</a>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ═══ PENDIDIKAN & SERTIFIKASI ═══ -->
-    <section id="pendidikan" class="scroll-mt-6 py-16">
-      <h2 class="text-[1.35rem] font-bold mb-7 flex items-center gap-2.5 text-accent-cream after:content-[''] after:flex-1 after:h-[1px] after:bg-gradient-to-r after:from-accent-gold/30 after:to-transparent">
-        <span class="text-accent-gold">//</span> Pendidikan &amp; Sertifikasi
-      </h2>
-
-      <div class="space-y-4">
-        <div class="bg-white/[0.02] border border-white/[0.05] rounded-[12px] p-[18px_22px]">
-          <h3 class="text-[1rem] font-semibold text-accent-cream">SMKN 1 Sawahlunto</h3>
-          <div class="text-[0.88rem] text-sub-brown">Teknik Komputer dan Jaringan (TKJ)</div>
-        </div>
-        <div class="bg-white/[0.02] border border-white/[0.05] rounded-[12px] p-[18px_22px]">
-          <h3 class="text-[1rem] font-semibold text-accent-cream">Dicoding</h3>
-          <div class="text-[0.88rem] text-sub-brown">Kursus mandiri — JavaScript, Python, SQL</div>
-        </div>
-      </div>
-
-      <!-- Certs Grid -->
-      <div class="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4 mt-4">
-        
-        <!-- Cert 1 -->
-        <a class="flex flex-col bg-white/[0.02] border border-white/[0.06] rounded-[12px] overflow-hidden hover:border-accent-taupe/30 hover:shadow-[0_0_25px_rgba(164,147,130,0.1)] hover:-translate-y-[3px] hover:no-underline transition duration-250 group" href="certs/cloud-practitioner-essential.pdf" target="_blank">
-          <img class="w-full aspect-[1.4/1] object-cover border-b border-white/[0.06]" src="certs/thumbs/cloud-practitioner-essential.png" alt="Cloud Practitioner Essential" loading="lazy" />
-          <div class="p-[12px_14px_14px] text-center">
-            <span class="text-[0.85rem] font-semibold text-accent-cream group-hover:text-accent-gold transition-colors duration-250 block">Cloud Practitioner Essential</span>
-            <span class="text-[0.75rem] text-sub-brown mt-0.5 block">Dicoding</span>
-          </div>
-        </a>
-
-        <!-- Cert 2 -->
-        <a class="flex flex-col bg-white/[0.02] border border-white/[0.06] rounded-[12px] overflow-hidden hover:border-accent-taupe/30 hover:shadow-[0_0_25px_rgba(164,147,130,0.1)] hover:-translate-y-[3px] hover:no-underline transition duration-250 group" href="certs/basic-networking.pdf" target="_blank">
-          <img class="w-full aspect-[1.4/1] object-cover border-b border-white/[0.06]" src="certs/thumbs/basic-networking.png" alt="Basic Networking" loading="lazy" />
-          <div class="p-[12px_14px_14px] text-center">
-            <span class="text-[0.85rem] font-semibold text-accent-cream group-hover:text-accent-gold transition-colors duration-250 block">Basic Networking</span>
-            <span class="text-[0.75rem] text-sub-brown mt-0.5 block">Dicoding</span>
-          </div>
-        </a>
-
-        <!-- Cert 3 -->
-        <a class="flex flex-col bg-white/[0.02] border border-white/[0.06] rounded-[12px] overflow-hidden hover:border-accent-taupe/30 hover:shadow-[0_0_25px_rgba(164,147,130,0.1)] hover:-translate-y-[3px] hover:no-underline transition duration-250 group" href="certs/dasar-javascript.pdf" target="_blank">
-          <img class="w-full aspect-[1.4/1] object-cover border-b border-white/[0.06]" src="certs/thumbs/dasar-javascript.png" alt="Dasar JavaScript" loading="lazy" />
-          <div class="p-[12px_14px_14px] text-center">
-            <span class="text-[0.85rem] font-semibold text-accent-cream group-hover:text-accent-gold transition-colors duration-250 block">Dasar JavaScript</span>
-            <span class="text-[0.75rem] text-sub-brown mt-0.5 block">Dicoding</span>
-          </div>
-        </a>
-
-        <!-- Cert 4 -->
-        <a class="flex flex-col bg-white/[0.02] border border-white/[0.06] rounded-[12px] overflow-hidden hover:border-accent-taupe/30 hover:shadow-[0_0_25px_rgba(164,147,130,0.1)] hover:-translate-y-[3px] hover:no-underline transition duration-250 group" href="certs/python-dasar.pdf" target="_blank">
-          <img class="w-full aspect-[1.4/1] object-cover border-b border-white/[0.06]" src="certs/thumbs/python-dasar.png" alt="Python Dasar" loading="lazy" />
-          <div class="p-[12px_14px_14px] text-center">
-            <span class="text-[0.85rem] font-semibold text-accent-cream group-hover:text-accent-gold transition-colors duration-250 block">Python Dasar</span>
-            <span class="text-[0.75rem] text-sub-brown mt-0.5 block">Dicoding</span>
-          </div>
-        </a>
-
-        <!-- Cert 5 -->
-        <a class="flex flex-col bg-white/[0.02] border border-white/[0.06] rounded-[12px] overflow-hidden hover:border-accent-taupe/30 hover:shadow-[0_0_25px_rgba(164,147,130,0.1)] hover:-translate-y-[3px] hover:no-underline transition duration-250 group" href="certs/git-github.pdf" target="_blank">
-          <img class="w-full aspect-[1.4/1] object-cover border-b border-white/[0.06]" src="certs/thumbs/git-github.png" alt="Git &amp; GitHub" loading="lazy" />
-          <div class="p-[12px_14px_14px] text-center">
-            <span class="text-[0.85rem] font-semibold text-accent-cream group-hover:text-accent-gold transition-colors duration-250 block">Git &amp; GitHub</span>
-            <span class="text-[0.75rem] text-sub-brown mt-0.5 block">Dicoding</span>
-          </div>
-        </a>
-
-      </div>
-    </section>
-
-    <!-- ═══ TAMBAHAN ═══ -->
-    <section id="tambahan" class="scroll-mt-6 py-16">
-      <h2 class="text-[1.35rem] font-bold mb-7 flex items-center gap-2.5 text-accent-cream after:content-[''] after:flex-1 after:h-[1px] after:bg-gradient-to-r after:from-accent-gold/30 after:to-transparent">
-        <span class="text-accent-gold">//</span> Informasi Tambahan
-      </h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        
-        <div class="bg-white/[0.02] border border-white/[0.05] rounded-[12px] p-[16px_18px] flex items-start gap-3 hover:border-accent-gold/20 hover:bg-white/[0.04] transition duration-200 text-[0.88rem] text-accent-taupe">
-          <span class="text-[1.2rem] flex-shrink-0 mt-0.5 w-8 h-8 flex items-center justify-center bg-accent-gold/8 rounded-[8px]">🐧</span>
-          <div>
-            <strong class="block font-semibold text-accent-cream mb-0.5">Linux Daily Driver</strong>
-            Pop OS & Xubuntu sejak 2023 — terminal workflow, custom dotfiles
-          </div>
-        </div>
-
-        <div class="bg-white/[0.02] border border-white/[0.05] rounded-[12px] p-[16px_18px] flex items-start gap-3 hover:border-accent-gold/20 hover:bg-white/[0.04] transition duration-200 text-[0.88rem] text-accent-taupe">
-          <span class="text-[1.2rem] flex-shrink-0 mt-0.5 w-8 h-8 flex items-center justify-center bg-accent-gold/8 rounded-[8px]">🪟</span>
-          <div>
-            <strong class="block font-semibold text-accent-cream mb-0.5">Windows</strong>
-            Pengalaman sejak SD (warnet) — familiar dengan administrasi Windows
-          </div>
-        </div>
-
-        <div class="bg-white/[0.02] border border-white/[0.05] rounded-[12px] p-[16px_18px] flex items-start gap-3 hover:border-accent-gold/20 hover:bg-white/[0.04] transition duration-200 text-[0.88rem] text-accent-taupe">
-          <span class="text-[1.2rem] flex-shrink-0 mt-0.5 w-8 h-8 flex items-center justify-center bg-accent-gold/8 rounded-[8px]">🔌</span>
-          <div>
-            <strong class="block font-semibold text-accent-cream mb-0.5">Kabel Fisik</strong>
-            RJ45 crimping & terminasi fiber optik — pengalaman langsung di lapangan
-          </div>
-        </div>
-
-        <div class="bg-white/[0.02] border border-white/[0.05] rounded-[12px] p-[16px_18px] flex items-start gap-3 hover:border-accent-gold/20 hover:bg-white/[0.04] transition duration-200 text-[0.88rem] text-accent-taupe">
-          <span class="text-[1.2rem] flex-shrink-0 mt-0.5 w-8 h-8 flex items-center justify-center bg-accent-gold/8 rounded-[8px]">🏆</span>
-          <div>
-            <strong class="block font-semibold text-accent-cream mb-0.5">LKS Sysadmin</strong>
-            Peserta Lomba Kompetensi Siswa — troubleshooting Linux di bawah tekanan
-          </div>
-        </div>
-
-        <div class="bg-white/[0.02] border border-white/[0.05] rounded-[12px] p-[16px_18px] flex items-start gap-3 hover:border-accent-gold/20 hover:bg-white/[0.04] transition duration-200 text-[0.88rem] text-accent-taupe">
-          <span class="text-[1.2rem] flex-shrink-0 mt-0.5 w-8 h-8 flex items-center justify-center bg-accent-gold/8 rounded-[8px]">⌨️</span>
-          <div>
-            <strong class="block font-semibold text-accent-cream mb-0.5">63 WPM</strong>
-            Kecepatan mengetik rata-rata
-          </div>
-        </div>
-
-        <div class="bg-white/[0.02] border border-white/[0.05] rounded-[12px] p-[16px_18px] flex items-start gap-3 hover:border-accent-gold/20 hover:bg-white/[0.04] transition duration-200 text-[0.88rem] text-accent-taupe">
-          <span class="text-[1.2rem] flex-shrink-0 mt-0.5 w-8 h-8 flex items-center justify-center bg-accent-gold/8 rounded-[8px]">🧠</span>
-          <div>
-            <strong class="block font-semibold text-accent-cream mb-0.5">Problem Solving</strong>
-            Sistematis — identifikasi akar masalah, isolasi variabel, uji solusi bertahap
-          </div>
-        </div>
-
-        <div class="bg-white/[0.02] border border-white/[0.05] rounded-[12px] p-[16px_18px] flex items-start gap-3 hover:border-accent-gold/20 hover:bg-white/[0.04] transition duration-200 text-[0.88rem] text-accent-taupe">
-          <span class="text-[1.2rem] flex-shrink-0 mt-0.5 w-8 h-8 flex items-center justify-center bg-accent-gold/8 rounded-[8px]">🌍</span>
-          <div>
-            <strong class="block font-semibold text-accent-cream mb-0.5">Bahasa</strong>
-            Indonesia (Native) · Inggris (Professional Working)
-          </div>
-        </div>
-
-        <div class="bg-white/[0.02] border border-white/[0.05] rounded-[12px] p-[16px_18px] flex items-start gap-3 hover:border-accent-gold/20 hover:bg-white/[0.04] transition duration-200 text-[0.88rem] text-accent-taupe">
-          <span class="text-[1.2rem] flex-shrink-0 mt-0.5 w-8 h-8 flex items-center justify-center bg-accent-gold/8 rounded-[8px]">⚡</span>
-          <div>
-            <strong class="block font-semibold text-accent-cream mb-0.5">Etos Kerja</strong>
-            Kerjakan semua yang bisa dikerjakan hari itu sampai selesai. Pekerjaan adalah utama.
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-  </div>
-
-  <!-- ═══ FOOTER ═══ -->
-  <footer class="text-center py-10 text-[0.82rem] text-dark-brown border-t border-white/[0.04]">
-    <div class="max-w-[1000px] mx-auto px-6">
-      <p>© 2026 Azwa Luwu</p>
-      <p class="mt-1 space-x-2">
-        <a href="#" onclick="openEmailModal(event)" class="text-sub-brown hover:text-accent-gold">Email</a>
-        <span>·</span>
-        <a href="https://linkedin.com/in/azwa-luwu-4849033a3/" target="_blank" class="text-sub-brown hover:text-accent-gold">LinkedIn</a>
-        <span>·</span>
-        <a href="https://github.com/AZWALUWU" target="_blank" class="text-sub-brown hover:text-accent-gold">GitHub</a>
-      </p>
+      <p class="mt-5 text-sm text-muted">Freelance NOC technician since April 2026. Vocational graduate in Computer and Network Engineering, SMKN 1 Sawahlunto, 2025.</p>
     </div>
-  </footer>
 
-  <!-- ─── Nav dots ─── -->
-  <nav class="no-print fixed right-4 top-1/2 -translate-y-1/2 flex flex-col gap-2.5 z-[100]" aria-label="Navigasi cepat">
-    <a href="#ringkasan" title="Ringkasan" class="w-2 h-2 rounded-full bg-white/15 hover:bg-accent-gold hover:shadow-[0_0_10px_rgba(182,148,125,0.4)] transition duration-200"></a>
-    <a href="#kompetensi" title="Kompetensi" class="w-2 h-2 rounded-full bg-white/15 hover:bg-accent-gold hover:shadow-[0_0_10px_rgba(182,148,125,0.4)] transition duration-200"></a>
-    <a href="#pengalaman" title="Pengalaman" class="w-2 h-2 rounded-full bg-white/15 hover:bg-accent-gold hover:shadow-[0_0_10px_rgba(182,148,125,0.4)] transition duration-200"></a>
-    <a href="#proyek" title="Proyek" class="w-2 h-2 rounded-full bg-white/15 hover:bg-accent-gold hover:shadow-[0_0_10px_rgba(182,148,125,0.4)] transition duration-200"></a>
-    <a href="#pendidikan" title="Pendidikan" class="w-2 h-2 rounded-full bg-white/15 hover:bg-accent-gold hover:shadow-[0_0_10px_rgba(182,148,125,0.4)] transition duration-200"></a>
-    <a href="#tambahan" title="Tambahan" class="w-2 h-2 rounded-full bg-white/15 hover:bg-accent-gold hover:shadow-[0_0_10px_rgba(182,148,125,0.4)] transition duration-200"></a>
-  </nav>
-
-  <!-- ═══ WHATSAPP MODAL ═══ -->
-  <div class="fixed inset-0 z-[200] bg-black/60 backdrop-blur-sm hidden items-center justify-center p-6 opacity-0 transition-opacity duration-300 pointer-events-none" id="waModal">
-    <div class="bg-[#1a1c20] border border-accent-cream/10 rounded-[20px] p-9 w-full max-w-[460px] relative scale-95 transition-transform duration-300">
-      <button class="absolute top-4 right-4 w-8 h-8 border-none bg-white/5 rounded-lg text-accent-taupe cursor-pointer text-[1.1rem] flex items-center justify-center hover:bg-white/10 hover:text-accent-cream transition duration-200" onclick="closeWaModal()">✕</button>
-      <h2 class="text-[1.3rem] font-bold text-accent-cream mb-1">💬 Hubungi via WhatsApp</h2>
-      <p class="text-[0.85rem] text-accent-taupe mb-6">Pesan akan dikirim ke nomor Azwa</p>
-      
-      <form id="waForm" onsubmit="return handleWhatsApp(event)">
-        <div class="mb-4">
-          <label for="waName" class="block text-[0.82rem] font-semibold text-accent-cream mb-1.5">Nama</label>
-          <input type="text" id="waName" required placeholder="Nama kamu..." class="w-full p-[10px_14px] bg-white/[0.04] border border-white/[0.08] rounded-[10px] text-accent-cream text-[0.9rem] outline-none hover:border-white/[0.12] focus:border-accent-gold/40 focus:bg-white/[0.06] transition duration-200" />
-        </div>
-        <div class="mb-5">
-          <label for="waMessage" class="block text-[0.82rem] font-semibold text-accent-cream mb-1.5">Pesan</label>
-          <textarea id="waMessage" required placeholder="Tulis pesan kamu..." class="w-full p-[10px_14px] bg-white/[0.04] border border-white/[0.08] rounded-[10px] text-accent-cream text-[0.9rem] outline-none hover:border-white/[0.12] focus:border-accent-gold/40 focus:bg-white/[0.06] min-h-[130px] resize-y transition duration-200"></textarea>
-        </div>
-        <button type="submit" class="w-full p-3 bg-accent-gold hover:bg-accent-cream text-dark-bg border-none rounded-[10px] text-[0.95rem] font-bold cursor-pointer transition duration-200">Kirim ke WhatsApp</button>
-      </form>
+    <div class="rack" aria-label="Recent work summary">
+      <div class="flex items-center justify-between gap-3 px-4 py-3 bg-soft">
+        <h2 class="text-base font-bold">Recent work</h2>
+        <span class="mono text-xs text-muted">from my CV</span>
+      </div>
+      <div class="rack-row"><span class="led"></span><span>MikroTik x86 servers configured for FTTH business clients</span><span class="mono font-medium">7</span></div>
+      <div class="rack-row"><span class="led"></span><span>PPPoE customers whose service I restored</span><span class="mono font-medium">600+</span></div>
+      <div class="rack-row"><span class="led"></span><span>Suspicious log events blocked with firewall rules</span><span class="mono font-medium">1,000+</span></div>
+      <div class="rack-row"><span class="led"></span><span>School computers installed across 2 classrooms</span><span class="mono font-medium">59</span></div>
+      <div class="rack-row"><span class="led"></span><span>Hostinger VPS servers configured</span><span class="mono font-medium">21</span></div>
     </div>
-  </div>
+  </section>
 
-  <!-- ═══ EMAIL MODAL ═══ -->
-  <div class="fixed inset-0 z-[200] bg-black/60 backdrop-blur-sm hidden items-center justify-center p-6 opacity-0 transition-opacity duration-300 pointer-events-none" id="emailModal">
-    <div class="bg-[#1a1c20] border border-accent-cream/10 rounded-[20px] p-9 w-full max-w-[460px] relative scale-95 transition-transform duration-300">
-      <button class="absolute top-4 right-4 w-8 h-8 border-none bg-white/5 rounded-lg text-accent-taupe cursor-pointer text-[1.1rem] flex items-center justify-center hover:bg-white/10 hover:text-accent-cream transition duration-200" onclick="closeEmailModal()">✕</button>
-      <h2 class="text-[1.3rem] font-bold text-accent-cream mb-1">✉️ Kirim Email</h2>
-      <p class="text-[0.85rem] text-accent-taupe mb-6">Pesan akan dikirim ke azafi101@gmail.com</p>
-      
-      <form id="emailForm" onsubmit="return handleEmail(event)">
-        <div class="mb-4">
-          <label for="mName" class="block text-[0.82rem] font-semibold text-accent-cream mb-1.5">Nama</label>
-          <input type="text" id="mName" required placeholder="Nama kamu..." class="w-full p-[10px_14px] bg-white/[0.04] border border-white/[0.08] rounded-[10px] text-accent-cream text-[0.9rem] outline-none hover:border-white/[0.12] focus:border-accent-gold/40 focus:bg-white/[0.06] transition duration-200" />
-        </div>
-        <div class="mb-4">
-          <label for="mSubject" class="block text-[0.82rem] font-semibold text-accent-cream mb-1.5">Subjek</label>
-          <input type="text" id="mSubject" required placeholder="Subjek pesan..." class="w-full p-[10px_14px] bg-white/[0.04] border border-white/[0.08] rounded-[10px] text-accent-cream text-[0.9rem] outline-none hover:border-white/[0.12] focus:border-accent-gold/40 focus:bg-white/[0.06] transition duration-200" />
-        </div>
-        <div class="mb-5">
-          <label for="mMessage" class="block text-[0.82rem] font-semibold text-accent-cream mb-1.5">Pesan</label>
-          <textarea id="mMessage" required placeholder="Tulis pesan kamu..." class="w-full p-[10px_14px] bg-white/[0.04] border border-white/[0.08] rounded-[10px] text-accent-cream text-[0.9rem] outline-none hover:border-white/[0.12] focus:border-accent-gold/40 focus:bg-white/[0.06] min-h-[100px] resize-y transition duration-200"></textarea>
-        </div>
-        <button type="submit" class="w-full p-3 bg-accent-gold hover:bg-accent-cream text-dark-bg border-none rounded-[10px] text-[0.95rem] font-bold cursor-pointer transition duration-200">Kirim Pesan</button>
-      </form>
+  <!-- Experience -->
+  <section id="experience" class="section-grid py-10 border-t border-line">
+    <div class="label-col">
+      <h2 class="text-3xl font-bold">Experience</h2>
+      <p class="mt-2 text-muted text-sm">Newest first.</p>
     </div>
-  </div>
+    <div class="grid gap-10 min-w-0 pl-2">
+      <article class="job">
+        <p class="mono text-sm text-muted">Apr 2026 to present · Padang</p>
+        <h3 class="text-xl font-bold mt-1">Network Operations Center (NOC) technician</h3>
+        <p class="text-muted">Freelance</p>
+        <ul class="mt-4">
+          <li>Configured 7 MikroTik x86 servers for FTTH business clients with Winbox and RSC templates, cutting setup from about 3 hours to 30-60 minutes.</li>
+          <li>Built a scheduler script that backs up router and client settings with MikroTik's built-in tools and email.</li>
+          <li>Blocked 1,000+ suspicious events using firewall rules, IP segment blocking, rate limiting and 20-character passwords, which brought attack logs to nearly zero.</li>
+          <li>Restored service for 600+ PPPoE customers by reading authentication logs with AI assistance, cutting recovery to 1-2 hours.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <p class="mono text-sm text-muted">Jan 2024 to present · Padang</p>
+        <h3 class="text-xl font-bold mt-1">IT support and system administration</h3>
+        <p class="text-muted">Freelance</p>
+        <ul class="mt-4">
+          <li>Installed and configured 59 school computers across 2 classrooms, cutting the work from about 2 days to 1 day and lowering the chance of human error.</li>
+          <li>Completed 18 laptop repair and optimization requests, including Microsoft Word, Excel and PowerPoint installation.</li>
+          <li>Administered physical Proxmox, Linux, Windows Server and MikroTik servers, keeping 99% of servers running.</li>
+          <li>Configured 21 Hostinger VPS servers for web hosting and automation with Apache, Nginx, WordPress and n8n, meeting 99% of client requirements.</li>
+        </ul>
+      </article>
+      <article class="job past">
+        <p class="mono text-sm text-muted">Aug 2024 to Jan 2025 · Remote</p>
+        <h3 class="text-xl font-bold mt-1">Data entry intern</h3>
+        <p class="text-muted">PT Global One Solusindo</p>
+        <ul class="mt-4">
+          <li>Entered 18 network site records in Excel with 100% accuracy against the source data.</li>
+          <li>Converted 60+ network data records into presentations with Excel and PowerPoint automation scripts, from about 1 hour down to 1-3 minutes.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
 
-  <script src="script.js"></script>
+  <!-- Skills -->
+  <section id="skills" class="section-grid py-10 border-t border-line">
+    <div class="label-col">
+      <h2 class="text-3xl font-bold">Skills</h2>
+      <p class="mt-2 text-muted text-sm">Pick a group to filter.</p>
+    </div>
+    <div class="min-w-0">
+      <div class="flex flex-wrap gap-2" id="skillTabs" role="group" aria-label="Skill groups">
+        <button class="tab" type="button" data-group="all" aria-pressed="true">All</button>
+        <button class="tab" type="button" data-group="net" aria-pressed="false">Networking</button>
+        <button class="tab" type="button" data-group="srv" aria-pressed="false">Servers and cloud</button>
+        <button class="tab" type="button" data-group="auto" aria-pressed="false">Automation</button>
+        <button class="tab" type="button" data-group="sec" aria-pressed="false">Monitoring and security</button>
+        <button class="tab" type="button" data-group="hw" aria-pressed="false">Support and hardware</button>
+        <button class="tab" type="button" data-group="pro" aria-pressed="false">Professional</button>
+      </div>
+      <ul id="skillList" class="mt-6 flex flex-wrap gap-2 list-none p-0">
+        <li class="chip" data-g="net">MikroTik RouterOS</li><li class="chip" data-g="net">TCP/IP</li><li class="chip" data-g="net">Cisco basics</li><li class="chip" data-g="net">FTTH / SMB</li><li class="chip" data-g="net">PPPoE</li><li class="chip" data-g="net">DNS</li><li class="chip" data-g="net">DHCP</li><li class="chip" data-g="net">VLAN</li><li class="chip" data-g="net">Cabling</li><li class="chip" data-g="net">Wi-Fi optimization</li>
+        <li class="chip" data-g="srv">Linux (Debian, Ubuntu)</li><li class="chip" data-g="srv">Windows Server</li><li class="chip" data-g="srv">Proxmox VE</li><li class="chip" data-g="srv">Hostinger VPS</li><li class="chip" data-g="srv">Apache</li><li class="chip" data-g="srv">Nginx</li><li class="chip" data-g="srv">WordPress</li><li class="chip" data-g="srv">n8n</li><li class="chip" data-g="srv">AWS cloud fundamentals</li>
+        <li class="chip" data-g="auto">RouterOS scripts</li><li class="chip" data-g="auto">Linux scripting</li><li class="chip" data-g="auto">Excel and PowerPoint automation</li><li class="chip" data-g="auto">JavaScript</li><li class="chip" data-g="auto">HTML / CSS</li>
+        <li class="chip" data-g="sec">Winbox</li><li class="chip" data-g="sec">Telegram alerts</li><li class="chip" data-g="sec">Uptime monitoring</li><li class="chip" data-g="sec">IP blocking</li><li class="chip" data-g="sec">Firewall rules</li><li class="chip" data-g="sec">Rate limiting</li><li class="chip" data-g="sec">Log analysis</li>
+        <li class="chip" data-g="hw">Network and endpoint troubleshooting</li><li class="chip" data-g="hw">PC assembly and maintenance</li><li class="chip" data-g="hw">Server setup</li><li class="chip" data-g="hw">Laptop and printer repair</li>
+        <li class="chip" data-g="pro">AI tools for work</li><li class="chip" data-g="pro">AI agentic programming</li><li class="chip" data-g="pro">Effective communication and presentation</li><li class="chip" data-g="pro">English (EF SET C1)</li>
+      </ul>
+      <p class="mt-4 text-sm text-muted mono" id="skillCount" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- Credentials -->
+  <section id="credentials" class="section-grid py-10 border-t border-line">
+    <div class="label-col">
+      <h2 class="text-3xl font-bold">Credentials</h2>
+      <p class="mt-2 text-muted text-sm">Certificates, education and leadership.</p>
+    </div>
+    <div class="grid gap-8 min-w-0">
+      <div>
+        <h3 class="text-xl font-bold">Certifications and training</h3>
+        <ul class="mt-4 grid gap-2 list-none p-0">
+          <li class="rack-row !grid-cols-[minmax(0,1fr)_auto]"><span class="min-w-0"><span class="font-medium">Network Technician Career Path</span><span class="block text-sm text-muted">Cisco Networking Academy · course completion</span><a class="inline-flex items-center gap-1 mt-1 mr-4 text-sm text-accent underline underline-offset-2" href="https://www.credly.com/badges/02e8fab8-01b3-4c50-ae7d-dd609d0cb1dd/public_url" target="_blank" rel="noopener">Verify on Credly</a></span><span class="mono text-sm text-muted">Nov 2026</span></li>
+          <li class="rack-row !grid-cols-[minmax(0,1fr)_auto]"><span class="min-w-0"><span class="font-medium">AWS SimuLearn: Cloud Practitioner</span><span class="block text-sm text-muted">AWS Training · training completion</span><a class="inline-flex items-center gap-1 mt-1 mr-4 text-sm text-accent underline underline-offset-2" href="https://www.credly.com/badges/79cfa3e6-6374-41b8-9c2b-978cf5a95afb/public_url" target="_blank" rel="noopener">Verify on Credly</a></span><span class="mono text-sm text-muted">Nov 2026</span></li>
+          <li class="rack-row !grid-cols-[minmax(0,1fr)_auto]"><span class="min-w-0"><span class="font-medium">EF SET English Certificate, C1</span><span class="block text-sm text-muted">Reading and Listening</span><a class="inline-flex items-center gap-1 mt-1 mr-4 text-sm text-accent underline underline-offset-2" href="https://cert.efset.org/GSi39u" target="_blank" rel="noopener">cert.efset.org/GSi39u</a></span><span class="mono text-sm text-muted">Nov 2026</span></li>
+          <li class="rack-row !grid-cols-[minmax(0,1fr)_auto]"><span class="min-w-0"><span class="font-medium">Career Management Essentials</span><span class="block text-sm text-muted">IBM SkillsBuild</span><a class="inline-flex items-center gap-1 mt-1 mr-4 text-sm text-accent underline underline-offset-2" href="https://www.credly.com/badges/29aa07a1-ac0b-4353-9871-16176dbe52e9" target="_blank" rel="noopener">Verify on Credly</a></span><span class="mono text-sm text-muted">Dec 2026</span></li>
+          <li class="rack-row !grid-cols-[minmax(0,1fr)_auto]"><span class="min-w-0"><span class="font-medium">Introduction to Linux</span><span class="block text-sm text-muted">The Linux Foundation</span><a class="inline-flex items-center gap-1 mt-1 mr-4 text-sm text-accent underline underline-offset-2" href="https://www.credly.com/badges/ba95dd20-c7ef-4939-9b85-026015bd6d3d/public_url" target="_blank" rel="noopener">Verify on Credly</a></span><span class="mono text-sm text-muted">Dec 2026</span></li>
+          <li class="rack-row !grid-cols-[minmax(0,1fr)_auto]"><span class="min-w-0"><span class="font-medium">freeCodeCamp certifications</span><span class="block text-sm text-muted">Two completed certifications</span><a class="inline-flex items-center gap-1 mt-1 mr-4 text-sm text-accent underline underline-offset-2" href="https://www.freecodecamp.org/certification/sarvdx/responsive-web-design" target="_blank" rel="noopener">Responsive Web Design</a><a class="inline-flex items-center gap-1 mt-1 mr-4 text-sm text-accent underline underline-offset-2" href="https://www.freecodecamp.org/certification/sarvdx/javascript-algorithms-and-data-structures-v8" target="_blank" rel="noopener">JavaScript Algorithms and Data Structures</a></span><span class="mono text-sm text-muted"></span></li>
+          <li class="rack-row !grid-cols-[minmax(0,1fr)_auto]"><span class="min-w-0"><span class="font-medium">Apply AI at Work Pathway</span><span class="block text-sm text-muted">OpenAI Academy</span><a class="inline-flex items-center gap-1 mt-1 mr-4 text-sm text-accent underline underline-offset-2" href="https://oaiacademy.credential.net/bdfe0a81-024d-439a-b607-ab6b38ffc819" target="_blank" rel="noopener">Verify credential</a></span><span class="mono text-sm text-muted">Dec 2026</span></li>
+        </ul>
+      </div>
+      <div class="grid gap-8 md:grid-cols-2">
+        <div class="min-w-0">
+          <h3 class="text-xl font-bold">Education</h3>
+          <p class="mt-3 font-medium">SMKN 1 Sawahlunto</p>
+          <p class="text-muted text-sm">Vocational high school, Computer and Network Engineering (TKJ). Graduated 2025. Sawahlunto, West Sumatra.</p>
+          <p class="mt-2 text-sm text-muted">Coursework: computer networking, MikroTik configuration, Linux and Windows Server administration, fiber optics, PC assembly and maintenance.</p>
+        </div>
+        <div class="min-w-0">
+          <h3 class="text-xl font-bold">Leadership</h3>
+          <p class="mt-3 font-medium">IT team lead, Student Council (OSIS)</p>
+          <p class="text-muted text-sm">Led a 3-member team on device repair and equipment provisioning, and made 30+ designs in Canva as a volunteer.</p>
+          <p class="mt-3 font-medium">Future Leaders, member</p>
+          <p class="text-muted text-sm">Trained in communication, presentation and leadership, and helped plan and run seminars and events.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section-grid py-10 border-t border-line mb-6">
+    <div class="label-col">
+      <h2 class="text-3xl font-bold">Contact</h2>
+    </div>
+    <div class="min-w-0">
+      <p class="text-lg max-w-[56ch]">Need a MikroTik setup, a server looked after, or a lab of computers installed? Send me the details.</p>
+      <dl class="mt-6 grid gap-3 max-w-xl">
+        <div class="rack-row !grid-cols-[2rem_minmax(0,1fr)_auto]"><i data-lucide="mail" class="ic"></i><dd class="m-0 break-all select-all" id="emailText">azwaluwu.work@gmail.com</dd><button class="btn" type="button" id="copyEmail"><i data-lucide="copy" class="ic"></i><span>Copy</span></button></div>
+        <div class="rack-row !grid-cols-[2rem_minmax(0,1fr)]"><i data-lucide="phone" class="ic"></i><dd class="m-0 select-all mono">+62 838-0971-4022</dd></div>
+        <div class="rack-row !grid-cols-[2rem_minmax(0,1fr)_auto]"><i data-lucide="github" class="ic"></i><dd class="m-0 break-all">github.com/AZWALUWU</dd><a class="btn" href="https://github.com/AZWALUWU" target="_blank" rel="noopener">Open</a></div>
+        <div class="rack-row !grid-cols-[2rem_minmax(0,1fr)_auto]"><i data-lucide="linkedin" class="ic"></i><dd class="m-0 break-all">linkedin.com/in/azwa-luwu</dd><a class="btn" href="https://www.linkedin.com/in/azwa-luwu" target="_blank" rel="noopener">Open</a></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap border-t border-line py-6 text-sm text-muted">
+  Azwa Luwu · Padang, Indonesia · Figures come from my CV, updated December 2026.
+</footer>
+
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+  (function () {
+    function icons() { try { if (window.lucide) lucide.createIcons({ attrs: { class: 'ic' } }); } catch (e) {} }
+    icons();
+
+    // Theme toggle: remembers the choice when storage is available.
+    var root = document.documentElement;
+    try { var saved = localStorage.getItem('azwa-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+    document.getElementById('themeBtn').addEventListener('click', function () {
+      var current = root.getAttribute('data-theme');
+      var isDark = current ? current === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var next = isDark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('azwa-theme', next); } catch (e) {}
+    });
+
+    // Skill filter.
+    var tabs = document.querySelectorAll('#skillTabs .tab');
+    var chips = document.querySelectorAll('#skillList .chip');
+    var count = document.getElementById('skillCount');
+    function applyFilter(group) {
+      var shown = 0;
+      chips.forEach(function (c) {
+        var on = group === 'all' || c.getAttribute('data-g') === group;
+        c.hidden = !on;
+        if (on) shown++;
+      });
+      tabs.forEach(function (t) { t.setAttribute('aria-pressed', t.getAttribute('data-group') === group ? 'true' : 'false'); });
+      count.textContent = shown + (shown === 1 ? ' skill shown' : ' skills shown');
+    }
+    tabs.forEach(function (t) { t.addEventListener('click', function () { applyFilter(t.getAttribute('data-group')); }); });
+    applyFilter('all');
+
+    // Copy email, with a selection fallback.
+    function copyEmail(btn) {
+      var text = document.getElementById('emailText').textContent.trim();
+      var label = btn.querySelector('span');
+      var original = label.textContent;
+      function done(msg) { label.textContent = msg; setTimeout(function () { label.textContent = original; }, 1800); }
+      function fallback() {
+        var r = document.createRange(); r.selectNodeContents(document.getElementById('emailText'));
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        done('Selected, press copy');
+      }
+      try {
+        navigator.clipboard.writeText(text).then(function () { done('Copied'); }, fallback);
+      } catch (e) { fallback(); }
+    }
+    document.getElementById('copyEmail').addEventListener('click', function () { copyEmail(this); });
+    document.getElementById('copyEmailTop').addEventListener('click', function () {
+      copyEmail(this);
+    });
+  })();
+</script>
 </body>
 </html>
