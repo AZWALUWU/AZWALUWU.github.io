@@ -2,17 +2,17 @@
 
 Live site: **https://azwaluwu.github.io**
 
-Personal portfolio of Azwa Luwu, NOC technician and IT systems administrator in Padang, Indonesia. It covers recent MikroTik, FTTH, Proxmox and Linux work, experience, skills, certifications with verification links, and contact details.
+Personal portfolio of Azwa Luwu, full-stack engineer, NOC technician and system administrator in Padang, Indonesia. It covers projects, MikroTik, FTTH, Proxmox and Linux work, experience, skills, certifications with verification links, and contact details.
 
 ## Stack
 
-- A single static `index.html`, no build step
-- Tailwind CSS (CDN) and Lucide icons
-- Light and dark themes, responsive down to phone width
+- A single static `index.html` with its CSS, JavaScript and SVG illustrations inline
+- Icons from Lucide (ISC) and Simple Icons (CC0), embedded as inline SVG
+- Light and dark themes, pausable animations, reduced-motion support
 
 ## Run locally
 
-Open `index.html` in a browser. The page loads Tailwind, fonts and icons from CDNs, so it needs an internet connection.
+Open `index.html` in a browser. Only the fonts load from a CDN (Google Fonts).
 
 ## Deploy
 
