@@ -191,7 +191,7 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 calc(1.5rem + env(safe-
       </div>
       <div class="shell mono">
         <div class="log" id="log" role="log" aria-live="polite" aria-label="Terminal output"></div>
-        <div class="cmds" aria-label="Quick commands"><button type="button">help</button><button type="button">whoami</button><button type="button">neofetch</button><button type="button">skills</button><button type="button">experience</button><button type="button">ls</button><button type="button">matrix</button><button type="button">joke</button><button type="button">projects</button><button type="button">ping</button><button type="button">game</button><button type="button">sudo hire azwa</button></div>
+        <div class="cmds" aria-label="Quick commands"><button type="button">help</button><button type="button">whoami</button><button type="button">projects</button><button type="button">ping</button><button type="button">game</button><button type="button">sudo hire azwa</button></div>
         <form id="shellForm"><label for="cmd">$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type a command" enterkeyhint="send"></form>
       </div>
     </div>
@@ -337,98 +337,24 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 calc(1.5rem + env(safe-
   $('.topo').setAttribute('role','group');
 
   // terminal
-  var log=$('#log'),hist=[],hi=0;
+  var log=$('#log');
   function print(text,cmd){var d=document.createElement('div');if(cmd){var b=document.createElement('b');b.textContent='azwa@padang:~$ ';d.append(b,text)}else d.textContent=text;log.append(d);log.scrollTop=log.scrollHeight}
   function go(id){$(id).scrollIntoView()}
-  function ext(url){window.open(url,'_blank','noopener');return 'Opening '+url}
-  function L(){return [].join.call(arguments,'\n')}
-  var links={'agendaprestasi':'https://github.com/AZWALUWU/agendaprestasi','tokomini':'https://toko-mini.pages.dev/','edgelink':'https://edgelink-01a.pages.dev/','pex':'https://pex-3j5.pages.dev/','taskflow':'https://kanban-board-5ka.pages.dev/','archadvisor':'https://github.com/AZWALUWU/arch-advisor','ecommerce':'https://github.com/AZWALUWU/E-Commerce-Microservices','serverless':'https://github.com/AZWALUWU/serverless-pipeline','roadmap':'https://github.com/AZWALUWU/cloud-engineering-roadmap'};
-  var files={
-    'about.txt':L('Azwa Luwu: full-stack engineer, NOC technician and system administrator.','Freelancing since January 2024. Based in Padang, Indonesia.'),
-    'contact.txt':L('email    azwaluwu.work@gmail.com','github   github.com/AZWALUWU','linkedin linkedin.com/in/azwa-luwu'),
-    'education.txt':L('SMKN 1 Sawahlunto, graduated 2025','Computer and Network Engineering (TKJ)'),
-    'badi.log':L('BaDi (Bantu Digital), Mar 2025 to Feb 2026. Founder and CTO.','61 SMB clients in 11 months. Led 5 remote teammates.'),
-    'noc.log':L('NOC technician, Apr 2026 to present.','7 MikroTik x86 servers. 600+ PPPoE customers restored.','1,000+ suspicious events blocked.'),
-    'support.log':L('IT support and sysadmin, Jan 2024 to present.','59 school computers. 18 laptops. 21 VPS servers. 99% servers kept running.'),
-    'intern.log':L('Data entry intern, PT Global One Solusindo, Aug 2024 to Jan 2025.','60+ records automated: about 1 hour down to 1-3 minutes.')
-  };
-  var groups={network:'MikroTik RouterOS, TCP/IP, Cisco basics, FTTH, PPPoE, DNS, DHCP, VLAN, cabling, Wi-Fi',web:'React, Next.js, TypeScript, Tailwind CSS, shadcn/ui, TanStack Start, Hono, Zod, Supabase, Cloudflare',server:'Linux, Windows Server, Proxmox VE, VPS, Apache, Nginx, WordPress, n8n, AWS fundamentals',devops:'Docker, Compose, Kubernetes, Terraform, GitHub Actions, LocalStack, Prometheus, Grafana',security:'Winbox, firewall rules, IP blocking, rate limiting, log analysis, Sentry, PostHog',ai:'Agentic programming, prompt engineering, AI debugging, output verification'};
-  var helpText=L(
-    'PROFILE   whoami about neofetch stats location languages',
-    'CAREER    experience badi noc support intern education leadership certs',
-    'SKILLS    skills  skills <network|web|server|devops|security|ai>',
-    'PROJECTS  projects  open <name>',
-    'FILES     ls  cat <file>  pwd  cd <section>',
-    'CONTACT   contact email copy whatsapp linkedin github hire',
-    'NETWORK   ping traceroute ifconfig firewall uptime   (simulated)',
-    'DEVOPS    docker kubectl terraform git log deploy    (simulated)',
-    'FUN       game matrix coffee joke banner theme motion',
-    'SHELL     echo date history clear exit',
-    'Tip: arrow keys recall commands, Tab completes.');
   var cmds={
-    help:function(){return helpText},
+    help:function(){return 'whoami  projects  skills  experience\ncontact  ping  theme  game  clear\nsudo hire azwa'},
     whoami:function(){return 'Azwa Luwu: full-stack engineer, NOC technician and system administrator in Padang.'},
-    about:function(){return files['about.txt']},
-    neofetch:function(){return L('azwa@padang','-----------','Role:   Full-stack / NOC / SysAdmin','Since:  January 2024','OS:     Linux, Windows Server, RouterOS','Stack:  React, TypeScript, Cloudflare, Supabase','Infra:  Proxmox, Docker, Terraform, Kubernetes','Lang:   English C1 (EF SET)')},
-    stats:function(){return L('61 SMB clients      600+ PPPoE restored','1,000+ blocked      59 computers','21 VPS servers      7 MikroTik servers')},
-    location:function(){return 'Padang, West Sumatra, Indonesia'},
-    languages:function(){return 'English: C1, reading and listening (EF SET).'},
-    experience:function(){go('#experience');return L('noc      NOC technician (Apr 2026 to present)','support  IT support and sysadmin (Jan 2024 to present)','badi     Founder and CTO (Mar 2025 to Feb 2026)','intern   Data entry (Aug 2024 to Jan 2025)')},
-    badi:function(){return files['badi.log']},noc:function(){return files['noc.log']},support:function(){return files['support.log']},intern:function(){return files['intern.log']},
-    education:function(){return files['education.txt']},
-    leadership:function(){return L('IT Team Lead, Student Council (OSIS): 3-member team, 30+ designs.','Member, Future Leaders.')},
-    certs:function(){go('#credentials');return [].map.call($$('.cert strong'),function(c){return '✓ '+c.textContent}).join('\n')},
-    skills:function(a){if(!a){go('#skills');return 'Groups: '+Object.keys(groups).join(', ')+'\nExample: skills web'}return Object.prototype.hasOwnProperty.call(groups,a)?groups[a]:'Unknown group: '+a},
-    projects:function(){go('#projects');return 'open <name>:\n'+Object.keys(links).join('  ')},
-    open:function(a){return Object.prototype.hasOwnProperty.call(links,a)?ext(links[a]):'Usage: open <name>\n'+Object.keys(links).join('  ')},
-    ls:function(){return Object.keys(files).join('  ')},
-    cat:function(a){return Object.prototype.hasOwnProperty.call(files,a)?files[a]:'Usage: cat <file>. Try ls.'},
-    pwd:function(){return '/home/azwa/portfolio'},
-    cd:function(a){var s=['projects','play','experience','skills','credentials','contact'];if(s.indexOf(a)>-1){go('#'+a);return 'Moved to '+a}if(!a||a==='~'||a==='..'){scrollTo(0,0);return 'Back to top'}return 'Sections: '+s.join('  ')},
-    contact:function(){go('#contact');return files['contact.txt']},
-    email:function(){return 'azwaluwu.work@gmail.com'},
-    copy:function(){go('#contact');$('#copyBtn').click();return 'Copying email...'},
-    whatsapp:function(){return ext('https://wa.me/6283809714022')},
-    linkedin:function(){return ext('https://www.linkedin.com/in/azwa-luwu')},
-    github:function(){return ext('https://github.com/AZWALUWU')},
-    hire:function(){return 'Permission denied. Try: sudo hire azwa'},
-    'sudo hire azwa':function(){confetti();go('#contact');return 'Permission granted. Opening contact...'},
-    sudo:function(){return 'Only one sudo command works here: sudo hire azwa'},
+    projects:function(){go('#projects');return [].map.call($$('.card h3'),function(h){return '• '+h.textContent}).join('\n')},
+    skills:function(){go('#skills');return 'Networking, web, servers, DevOps, security, AI-assisted programming.'},
+    experience:function(){go('#experience');return 'NOC technician, IT support, BaDi founder, data entry intern.'},
+    contact:function(){go('#contact');return 'azwaluwu.work@gmail.com'},
     ping:function(){var n=0,id=setInterval(function(){print('64 bytes from azwa: seq='+(++n)+' time='+(8+Math.random()*9).toFixed(1)+' ms (simulated)');if(n===4)clearInterval(id)},350);return 'PING azwa.padang'},
-    traceroute:function(){return L('(simulated)','1  your-device','2  fiber-ont','3  mikrotik.padang','4  cloudflare.edge','5  azwaluwu.github.io')},
-    ifconfig:function(){return L('(simulated)','ether1  192.0.2.10/24  UP','wg0     198.51.100.2/32  UP')},
-    firewall:function(){return L('(simulated)','0  accept  established,related','1  drop    blocked-ip-segments','2  drop    rate-limit-exceeded','3  drop    invalid')},
-    uptime:function(){var s=Math.round(performance.now()/1000);return 'You have been here '+Math.floor(s/60)+' min '+s%60+' s.'},
-    docker:function(){return L('(simulated)','CONTAINER    STATUS','portfolio    Up','prometheus   Up','grafana      Up')},
-    kubectl:function(){return L('(simulated)','NAME            READY  STATUS','orders-api      1/1    Running','payments-api    1/1    Running')},
-    terraform:function(){return L('(simulated)','Apply complete! 0 added, 0 changed, 0 destroyed.')},
-    'git log':function(){return L('(highlights from CV)','2026-04  start NOC technician work','2025-03  found BaDi','2024-08  data entry internship','2024-01  first freelance work')},
-    deploy:function(){var s=['building...','testing...','deploying...','done (simulated).'],n=0,id=setInterval(function(){print(s[n++]);if(n===s.length)clearInterval(id)},400);return 'Starting deploy'},
+    theme:function(){$('#themeBtn').click();return 'Theme switched.'},
     game:function(){go('#play');return 'Good luck. Block the red packets.'},
-    matrix:function(){var n=0,id=setInterval(function(){var r='';for(var i=0;i<28;i++)r+='01アイウエ'[Math.random()*6|0];print(r);if(++n===12){clearInterval(id);print('Wake up, admin.')}},90);return ''},
-    coffee:function(){return L('   ( (','    ) )','  ........','  |      |]','  \\      /',"   `----'",'Coffee served.')},
-    joke:function(){var j=['There are 10 kinds of people: those who read binary and those who do not.','I would tell you a UDP joke, but you might not get it.','It is always DNS.','A TCP joke: do you want to hear it? Yes? OK, sending it.'];return j[Math.random()*j.length|0]},
-    banner:function(){return L('  ▄▀█ ▀█ █ █ █ ▄▀█','  █▀█ █▄ ▀▄▀▄▀ █▀█')},
-    theme:function(a){var cur=root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(a&&a!=='dark'&&a!=='light')return 'Usage: theme [dark|light]';if(a!==cur)$('#themeBtn').click();return 'Theme: '+root.dataset.theme},
-    motion:function(){$('#motionBtn').click();return paused?'Animations paused.':'Animations resumed.'},
-    echo:function(a,raw){return raw},
-    date:function(){return new Date().toString()},
-    history:function(){return hist.map(function(h,i){return (i+1)+'  '+h}).join('\n')},
     clear:function(){log.textContent='';return ''},
-    exit:function(){return 'There is no exit. Try: cd contact'}
+    'sudo hire azwa':function(){confetti();go('#contact');return 'Permission granted. Opening contact...'}
   };
-  function has(k){return Object.prototype.hasOwnProperty.call(cmds,k)}
-  function run(v){
-    v=v.trim().replace(/\s+/g,' ');if(!v)return;print(v,true);hist.push(v);hi=hist.length;
-    var low=v.toLowerCase(),sp=low.indexOf(' '),name=sp<0?low:low.slice(0,sp),arg=sp<0?'':low.slice(sp+1),raw=sp<0?'':v.slice(sp+1);
-    var out=has(low)?cmds[low]('',''):has(name)&&name.indexOf(' ')<0?cmds[name](arg,raw):'command not found: '+v+' (try help)';
-    if(out)print(out);
-  }
+  function run(v){v=v.trim().toLowerCase().replace(/\s+/g,' ');if(!v)return;print(v,true);var out=Object.prototype.hasOwnProperty.call(cmds,v)?cmds[v]():'command not found: '+v+' (try help)';if(out)print(out)}
   $('#shellForm').onsubmit=function(e){e.preventDefault();var i=$('#cmd');run(i.value);i.value=''};
-  $('#cmd').addEventListener('keydown',function(e){
-    if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();hi=Math.max(0,Math.min(hist.length,hi+(e.key==='ArrowUp'?-1:1)));this.value=hist[hi]||''}
-    else if(e.key==='Tab'&&!e.shiftKey&&this.value){var v=this.value.toLowerCase(),m=Object.keys(cmds).filter(function(k){return k.indexOf(v)===0&&k!==v});if(m.length){e.preventDefault();if(m.length===1)this.value=m[0];else print(m.join('  '))}}
-  });
   $$('.cmds button').forEach(function(b){b.onclick=function(){run(b.textContent)}});
   print('Welcome. Tap a command below or type help.');
 
