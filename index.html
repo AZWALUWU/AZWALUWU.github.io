@@ -157,6 +157,39 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 calc(1.5rem + env(safe-
 .paused *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .reveal{opacity:1;translate:none}.pkt{display:none}}
 @media print{.js .reveal{opacity:1;translate:none}}
+.tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stats li.tap{transition:opacity .6s,translate .6s,transform .2s,border-color .2s}.stats li.tap:hover{border-color:var(--accent);transform:translateY(-3px)}
+.stats li .more{display:block;margin-top:.5rem;color:var(--accent);font-size:.82rem}
+.stats li.open{border-color:var(--accent);background:var(--soft)}
+button.chip{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);border-radius:999px;background:none;color:inherit;padding:.4rem .75rem;font:.85rem 'IBM Plex Sans',system-ui;cursor:pointer;transition:transform .15s,border-color .15s}
+.chips li.wrapchip{border:0;padding:0}button.chip:hover{border-color:var(--accent);transform:translateY(-2px) rotate(-1deg)}
+.marquee li{cursor:pointer}.marquee li:hover{color:var(--accent)}
+.job h3{cursor:pointer}.job .toggle{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;color:var(--accent);font:600 .9rem 'IBM Plex Sans',system-ui}
+.job.closed li:nth-child(n+3){display:none}.job li{animation:in .4s both}
+.timeline::after{content:"";position:absolute;left:1.1rem;top:.5rem;width:2px;height:var(--fill,0px);background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.dot{z-index:1;transition:transform .25s}.job:hover .dot{transform:scale(1.18) rotate(-12deg)}
+.thumb{cursor:pointer;position:relative}.thumb .art{transition:transform .35s}.thumb:hover .art{transform:scale(1.07)}
+.thumb .hint{position:absolute;right:.6rem;bottom:.6rem;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.1rem .7rem;font-size:.75rem;color:var(--accent);min-height:28px;cursor:pointer}
+dialog{margin:auto;width:min(34rem,100% - 1.5rem);max-height:85dvh;overflow:auto;border:1px solid var(--line);border-radius:1.1rem;background:var(--surface);color:var(--ink);padding:1.25rem}
+dialog[open]{animation:pop .28s ease-out}dialog::backdrop{background:rgb(5 10 20/.6);backdrop-filter:blur(3px)}
+dialog h3{margin:0 3rem .75rem 0;font-size:1.35rem}dialog p{color:var(--muted);margin:.5rem 0}
+.x{float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:inherit;font-size:1.3rem;cursor:pointer}
+.demo{margin-top:1rem;border:1px dashed var(--accent);border-radius:.8rem;padding:.9rem}
+.demo input,.composer input,.composer textarea,#q{width:100%;min-height:44px;padding:.6rem .8rem;border:1px solid var(--line);border-radius:.6rem;background:var(--bg);color:var(--ink);font:16px 'IBM Plex Sans',system-ui}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.kan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}.kan div{background:var(--soft);border-radius:.6rem;padding:.4rem;min-height:8rem;font-size:.75rem}.kan button{display:block;width:100%;min-height:44px;margin-top:.4rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface);color:inherit;cursor:pointer;animation:pop .25s}
+.bars{display:flex;align-items:flex-end;gap:.35rem;height:7rem;margin-top:.7rem}.bars i{flex:1;background:var(--accent);border-radius:.3rem .3rem 0 0;transition:height .4s}
+#list{display:grid;gap:.3rem;margin-top:.7rem}#list button{text-align:left;width:100%;min-height:44px;padding:0 .8rem;border:1px solid var(--line);border-radius:.6rem;background:none;color:inherit;font:inherit;cursor:pointer}#list button:hover,#list button:focus{background:var(--soft)}
+.fab{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:30;width:54px;height:54px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:1.3rem;cursor:pointer;box-shadow:0 8px 24px -8px var(--accent)}
+.fab.up{bottom:calc(5rem + env(safe-area-inset-bottom,0px));background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+footer{padding-bottom:6rem}
+.composer{display:grid;gap:.6rem;max-width:30rem;margin:1.5rem auto 0;text-align:left}
+nav a.on{color:var(--accent);font-weight:600}
+.ripple{position:fixed;width:14px;height:14px;margin:-7px;border-radius:50%;border:2px solid var(--accent);pointer-events:none;z-index:50;animation:rip .55s ease-out forwards}
+.avatar{cursor:pointer;transition:transform .8s}
+@keyframes rip{to{transform:scale(5);opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.96)}}
+@keyframes in{from{opacity:0;transform:translateX(-8px)}}
 </style>
 </head>
 <body>
@@ -402,6 +435,103 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 calc(1.5rem + env(safe-
     function fallback(){var r=document.createRange();r.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(r);done('Selected, press copy')}
     try{navigator.clipboard.writeText(el.textContent).then(function(){done('Copied')},fallback)}catch(e){fallback()}
   };
+})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement,$=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function el(tag,text,cls){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+  function btn(text,fn,cls){var b=el('button',text,cls||'btn');b.type='button';b.onclick=fn;return b}
+  function press(node,fn,label){node.classList.add('tap');node.tabIndex=0;node.setAttribute('role','button');if(label)node.setAttribute('aria-label',label);node.addEventListener('click',fn);node.addEventListener('keydown',function(e){if(e.target===node&&(e.key==='Enter'||e.key===' ')){e.preventDefault();fn(e)}})}
+
+  // shared bottom sheet
+  var sheet=el('dialog'),body=el('div');
+  var close=btn('×',function(){sheet.close()},'x');close.setAttribute('aria-label','Close');
+  sheet.append(close,body);document.body.append(sheet);
+  sheet.addEventListener('click',function(e){if(e.target===sheet)sheet.close()});
+  function open(title){body.textContent='';var h=el('h3',title);h.id='sheetTitle';sheet.setAttribute('aria-labelledby',h.id);body.append(h);if(!sheet.open)sheet.showModal();return body}
+  function jump(node){sheet.close();node.hidden=false;node.classList.add('in');node.scrollIntoView({block:'center'});if(!reduce&&node.animate)node.animate([{outline:'3px solid var(--ok)'},{outline:'3px solid transparent'}],1600)}
+
+  // skills and logos: show where each one was used, found in the page text
+  var sources=$$('.card').map(function(c){return {n:$('h3',c).textContent,t:c.textContent,e:c}}).concat($$('.job').map(function(j){return {n:$('h3',j).textContent,t:j.textContent,e:j}}));
+  function skill(name){
+    var key=name.replace(/\s*\(.*\)/,'').replace(/ (RouterOS|VE|fundamentals|basics)$/,'').trim();
+    var re=new RegExp('(^|[^A-Za-z])'+key.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')+'($|[^A-Za-z])','i');
+    var hits=sources.filter(function(s){return re.test(s.t)}),b=open(name);
+    b.append(el('p',hits.length?'Mentioned in:':'Part of my toolkit, listed on my CV.'));
+    var row=el('div',null,'row');hits.forEach(function(h){row.append(btn(h.n,function(){$('.filters button').click();jump(h.e)}))});b.append(row);
+  }
+  $$('.chips li').forEach(function(li){var c=el('button',null,'chip');c.type='button';while(li.firstChild)c.append(li.firstChild);li.append(c);li.className='wrapchip';c.onclick=function(){skill(c.textContent)}});
+  $$('.marquee li').forEach(function(li){li.onclick=function(){skill(li.textContent)}});
+
+  // stat cards: tap for the story behind the number
+  var stories=['Founder and CTO of BaDi, Mar 2025 to Feb 2026, as the sole technical owner.','Authentication log analysis with AI assistance: recovery in 1-2 hours instead of hours or days.','Firewall rules, IP segment blocking, rate limiting and 20-character passwords.','2 classrooms, with the work cut from about 2 days to 1.','Apache, Nginx, WordPress and n8n on Hostinger.','Winbox and RSC templates: about 3 hours down to 30-60 minutes.'];
+  $$('.stats li').forEach(function(li,i){
+    var more=el('span','Tap for the story +','more');li.append(more);
+    press(li,function(){var on=li.classList.toggle('open');li.setAttribute('aria-expanded',on);more.textContent=on?stories[i]:'Tap for the story +'});
+    li.setAttribute('aria-expanded','false');
+  });
+
+  // timeline: expand, collapse, and a line that fills while scrolling
+  $$('.job').forEach(function(j){
+    var n=$$('li',j).length;if(n<3)return;j.classList.add('closed');
+    function label(){var c=j.classList.contains('closed');t.textContent=c?'Show all '+n+' achievements ↓':'Show less ↑';t.setAttribute('aria-expanded',!c)}
+    var t=btn('',function(){j.classList.toggle('closed');label();fill()},'toggle');j.append(t);label();$('h3',j).onclick=function(){t.click()};
+  });
+  var line=$('.timeline');
+  function fill(){var r=line.getBoundingClientRect();line.style.setProperty('--fill',Math.max(0,Math.min(r.height-8,innerHeight*.65-r.top))+'px')}
+
+  // project cards: details plus small simulated demos
+  var demos={
+    'EdgeLink':function(d){var i=el('input');i.value='https://example.com/a/very/long/link';i.setAttribute('aria-label','Long URL');var o=el('p');d.append(i,btn('Shorten',function(){var h=0,s=i.value;for(var k=0;k<s.length;k++)h=(h*31+s.charCodeAt(k))>>>0;o.textContent=s?'Sample result: short.link/'+h.toString(36).slice(0,6):'Type a link first.'},'btn primary'),o)},
+    'TaskFlow':function(d){var g=el('div',null,'kan'),cols=['To do','Doing','Done'].map(function(n){var c=el('div',n);g.append(c);return c});['Crimp cable','Write script','Deploy'].forEach(function(n){var at=0,b=btn(n,function(){at=(at+1)%3;cols[at].append(b);b.focus()},'');cols[0].append(b)});d.append(el('p','Tap a card to move it.'),g)},
+    'Toko Mini':function(d){var cart={},o=el('p','Cart is empty.'),r=el('div',null,'row');['Rice','Eggs','Coffee'].forEach(function(n){r.append(btn('+ '+n,function(){cart[n]=(cart[n]||0)+1;o.textContent='WhatsApp order preview: '+Object.keys(cart).map(function(k){return cart[k]+'x '+k}).join(', ')}))});d.append(r,o)},
+    'PeX':function(d){var v=[30,55,20,70],c=el('div',null,'bars'),o=el('p');function draw(){c.textContent='';var m=Math.max.apply(null,v);v.forEach(function(x){var i=el('i');i.style.height=x/m*100+'%';c.append(i)});o.textContent='Sample total: '+v.reduce(function(a,b){return a+b})+'k'}d.append(btn('+ Add expense',function(){v.push(10+Math.round(Math.random()*80));if(v.length>10)v.shift();draw()},'btn primary'),c,o);draw()}
+  };
+  $$('.card').forEach(function(card){
+    var name=$('h3',card).textContent,th=$('.thumb',card);
+    var h=el('button',demos[name]?'▶ Try demo':'Details','hint');h.type='button';h.setAttribute('aria-label',(demos[name]?'Try demo of ':'Details of ')+name);th.append(h);
+    th.addEventListener('click',function(){
+      var b=open(name);b.append(el('p',$('.body p',card).textContent),$('.tags',card).cloneNode(true),$('.links',card).cloneNode(true));
+      $$('.links,.tags',b).forEach(function(x){x.style.marginTop='.8rem'});
+      if(demos[name]){var d=el('div',null,'demo');d.append(el('strong','Mini demo (simulation, not the real app)'));demos[name](d);b.append(d)}
+    });
+  });
+
+  // command palette
+  var pal=el('dialog'),q=el('input'),list=el('div');q.id='q';q.placeholder='Search sections and actions';q.setAttribute('aria-label',q.placeholder);list.id='list';
+  var px=btn('×',function(){pal.close()},'x');px.setAttribute('aria-label','Close');
+  pal.setAttribute('aria-label','Quick menu');pal.append(px,el('h3','Quick menu'),q,list);document.body.append(pal);
+  pal.addEventListener('click',function(e){if(e.target===pal)pal.close()});
+  function go(id){return function(){$(id).scrollIntoView()}}
+  var acts=[['🚀 Projects',go('#projects')],['🎮 Play firewall game',go('#play')],['💼 Experience',go('#experience')],['🧰 Skills',go('#skills')],['🏅 Credentials',go('#credentials')],['✉️ Contact',go('#contact')],['🌓 Switch theme',function(){$('#themeBtn').click()}],['⏯️ Pause or resume animations',function(){$('#motionBtn').click()}],['📋 Copy email',function(){$('#contact').scrollIntoView();$('#copyBtn').click()}],['⬆️ Back to top',function(){scrollTo(0,0)}]];
+  function render(){list.textContent='';acts.filter(function(a){return a[0].toLowerCase().indexOf(q.value.toLowerCase())>-1}).forEach(function(a){list.append(btn(a[0],function(){pal.close();a[1]()},''))})}
+  q.oninput=render;q.onkeydown=function(e){if(e.key==='Enter'&&list.firstChild){e.preventDefault();list.firstChild.click()}};
+  function palette(){if(sheet.open)return;q.value='';render();if(!pal.open)pal.showModal()}
+  addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();palette()}});
+  var fab=btn('⚡',palette,'fab');fab.setAttribute('aria-label','Open quick menu');
+  var up=btn('↑',function(){scrollTo(0,0)},'fab up');up.setAttribute('aria-label','Back to top');up.hidden=true;document.body.append(fab,up);
+
+  // message composer: opens the visitor's own mail or WhatsApp app
+  var box=el('div',null,'composer'),nm=el('input'),msg=el('textarea'),note=el('p');nm.placeholder='Your name';nm.setAttribute('aria-label','Your name');msg.placeholder='What do you need help with?';msg.setAttribute('aria-label','Message');msg.rows=3;note.setAttribute('aria-live','polite');
+  function text(){if(!msg.value.trim()){note.textContent='Write a short message first.';msg.focus();return null}note.textContent='';return encodeURIComponent('Hi Azwa, '+(nm.value.trim()?'this is '+nm.value.trim()+'. ':'')+msg.value.trim())}
+  var row=el('div',null,'row');row.style.justifyContent='center';
+  row.append(btn('Send by WhatsApp',function(){var t=text();if(t)window.open('https://wa.me/6283809714022?text='+t,'_blank','noopener')},'btn primary'),btn('Send by email',function(){var t=text();if(t)location.href='mailto:azwaluwu.work@gmail.com?subject=Project%20enquiry&body='+t}));
+  var chips=el('div',null,'row');['Web app','MikroTik setup','Server help'].forEach(function(t){chips.append(btn(t,function(){msg.value='I need help with: '+t+'. ';msg.focus()}))});
+  box.append(chips,nm,msg,row,note);$('.contact').append(box);
+
+  // avatar, headings, ripple, scroll spy
+  var av=$('.avatar'),turn=0;press(av,function(){turn+=360;av.style.transform='rotate('+turn+'deg)'},'Spin portrait');
+  if(!reduce&&'IntersectionObserver' in window){
+    var glyph='01<>/#$%&';
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var h=e.target,s=h.dataset.t,i=0;if(root.classList.contains('paused'))return;var id=setInterval(function(){i+=.5;h.textContent=s.split('').map(function(c,k){return k<i||c===' '?c:glyph[Math.random()*glyph.length|0]}).join('');if(i>=s.length){h.textContent=s;clearInterval(id)}},30)})});
+    $$('.head h2').forEach(function(h){h.dataset.t=h.textContent;h.setAttribute('aria-label',h.textContent);io.observe(h)});
+  }
+  addEventListener('pointerdown',function(e){if(reduce||root.classList.contains('paused'))return;var r=el('span',null,'ripple');r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';(e.target.closest('dialog')||document.body).append(r);setTimeout(function(){r.remove()},600)});
+  var links=$$('nav a');
+  function onScroll(){fill();up.hidden=scrollY<600;var cur=null;links.forEach(function(a){if($(a.getAttribute('href')).getBoundingClientRect().top<innerHeight*.4)cur=a});links.forEach(function(a){a.classList.toggle('on',a===cur)})}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
 })();
 </script>
 </body>
