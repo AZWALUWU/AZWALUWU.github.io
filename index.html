@@ -157,39 +157,6 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 calc(1.5rem + env(safe-
 .paused *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .reveal{opacity:1;translate:none}.pkt{display:none}}
 @media print{.js .reveal{opacity:1;translate:none}}
-.tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
-.stats li.tap{transition:opacity .6s,translate .6s,transform .2s,border-color .2s}.stats li.tap:hover{border-color:var(--accent);transform:translateY(-3px)}
-.stats li .more{display:block;margin-top:.5rem;color:var(--accent);font-size:.82rem}
-.stats li.open{border-color:var(--accent);background:var(--soft)}
-button.chip{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);border-radius:999px;background:none;color:inherit;padding:.4rem .75rem;font:.85rem 'IBM Plex Sans',system-ui;cursor:pointer;transition:transform .15s,border-color .15s}
-.chips li.wrapchip{border:0;padding:0}button.chip:hover{border-color:var(--accent);transform:translateY(-2px) rotate(-1deg)}
-.marquee li{cursor:pointer}.marquee li:hover{color:var(--accent)}
-.job h3{cursor:pointer}.job .toggle{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;color:var(--accent);font:600 .9rem 'IBM Plex Sans',system-ui}
-.job.closed li:nth-child(n+3){display:none}.job li{animation:in .4s both}
-.timeline::after{content:"";position:absolute;left:1.1rem;top:.5rem;width:2px;height:var(--fill,0px);background:var(--ok);box-shadow:0 0 10px var(--ok)}
-.dot{z-index:1;transition:transform .25s}.job:hover .dot{transform:scale(1.18) rotate(-12deg)}
-.thumb{cursor:pointer;position:relative}.thumb .art{transition:transform .35s}.thumb:hover .art{transform:scale(1.07)}
-.thumb .hint{position:absolute;right:.6rem;bottom:.6rem;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.1rem .7rem;font-size:.75rem;color:var(--accent);min-height:28px;cursor:pointer}
-dialog{margin:auto;width:min(34rem,100% - 1.5rem);max-height:85dvh;overflow:auto;border:1px solid var(--line);border-radius:1.1rem;background:var(--surface);color:var(--ink);padding:1.25rem}
-dialog[open]{animation:pop .28s ease-out}dialog::backdrop{background:rgb(5 10 20/.6);backdrop-filter:blur(3px)}
-dialog h3{margin:0 3rem .75rem 0;font-size:1.35rem}dialog p{color:var(--muted);margin:.5rem 0}
-.x{float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:inherit;font-size:1.3rem;cursor:pointer}
-.demo{margin-top:1rem;border:1px dashed var(--accent);border-radius:.8rem;padding:.9rem}
-.demo input,.composer input,.composer textarea,#q{width:100%;min-height:44px;padding:.6rem .8rem;border:1px solid var(--line);border-radius:.6rem;background:var(--bg);color:var(--ink);font:16px 'IBM Plex Sans',system-ui}
-.row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
-.kan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}.kan div{background:var(--soft);border-radius:.6rem;padding:.4rem;min-height:8rem;font-size:.75rem}.kan button{display:block;width:100%;min-height:44px;margin-top:.4rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface);color:inherit;cursor:pointer;animation:pop .25s}
-.bars{display:flex;align-items:flex-end;gap:.35rem;height:7rem;margin-top:.7rem}.bars i{flex:1;background:var(--accent);border-radius:.3rem .3rem 0 0;transition:height .4s}
-#list{display:grid;gap:.3rem;margin-top:.7rem}#list button{text-align:left;width:100%;min-height:44px;padding:0 .8rem;border:1px solid var(--line);border-radius:.6rem;background:none;color:inherit;font:inherit;cursor:pointer}#list button:hover,#list button:focus{background:var(--soft)}
-.fab{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:30;width:54px;height:54px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:1.3rem;cursor:pointer;box-shadow:0 8px 24px -8px var(--accent)}
-.fab.up{bottom:calc(5rem + env(safe-area-inset-bottom,0px));background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:none}
-footer{padding-bottom:6rem}
-.composer{display:grid;gap:.6rem;max-width:30rem;margin:1.5rem auto 0;text-align:left}
-nav a.on{color:var(--accent);font-weight:600}
-.ripple{position:fixed;width:14px;height:14px;margin:-7px;border-radius:50%;border:2px solid var(--accent);pointer-events:none;z-index:50;animation:rip .55s ease-out forwards}
-.avatar{cursor:pointer;transition:transform .8s}
-@keyframes rip{to{transform:scale(5);opacity:0}}
-@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.96)}}
-@keyframes in{from{opacity:0;transform:translateX(-8px)}}
 </style>
 </head>
 <body>
@@ -224,7 +191,7 @@ nav a.on{color:var(--accent);font-weight:600}
       </div>
       <div class="shell mono">
         <div class="log" id="log" role="log" aria-live="polite" aria-label="Terminal output"></div>
-        <div class="cmds" aria-label="Quick commands"><button type="button">help</button><button type="button">whoami</button><button type="button">projects</button><button type="button">ping</button><button type="button">game</button><button type="button">sudo hire azwa</button></div>
+        <div class="cmds" aria-label="Quick commands"><button type="button">help</button><button type="button">whoami</button><button type="button">neofetch</button><button type="button">skills</button><button type="button">experience</button><button type="button">ls</button><button type="button">matrix</button><button type="button">joke</button><button type="button">projects</button><button type="button">ping</button><button type="button">game</button><button type="button">sudo hire azwa</button></div>
         <form id="shellForm"><label for="cmd">$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type a command" enterkeyhint="send"></form>
       </div>
     </div>
@@ -370,24 +337,98 @@ nav a.on{color:var(--accent);font-weight:600}
   $('.topo').setAttribute('role','group');
 
   // terminal
-  var log=$('#log');
+  var log=$('#log'),hist=[],hi=0;
   function print(text,cmd){var d=document.createElement('div');if(cmd){var b=document.createElement('b');b.textContent='azwa@padang:~$ ';d.append(b,text)}else d.textContent=text;log.append(d);log.scrollTop=log.scrollHeight}
   function go(id){$(id).scrollIntoView()}
-  var cmds={
-    help:function(){return 'whoami  projects  skills  experience\ncontact  ping  theme  game  clear\nsudo hire azwa'},
-    whoami:function(){return 'Azwa Luwu: full-stack engineer, NOC technician and system administrator in Padang.'},
-    projects:function(){go('#projects');return [].map.call($$('.card h3'),function(h){return '• '+h.textContent}).join('\n')},
-    skills:function(){go('#skills');return 'Networking, web, servers, DevOps, security, AI-assisted programming.'},
-    experience:function(){go('#experience');return 'NOC technician, IT support, BaDi founder, data entry intern.'},
-    contact:function(){go('#contact');return 'azwaluwu.work@gmail.com'},
-    ping:function(){var n=0,id=setInterval(function(){print('64 bytes from azwa: seq='+(++n)+' time='+(8+Math.random()*9).toFixed(1)+' ms (simulated)');if(n===4)clearInterval(id)},350);return 'PING azwa.padang'},
-    theme:function(){$('#themeBtn').click();return 'Theme switched.'},
-    game:function(){go('#play');return 'Good luck. Block the red packets.'},
-    clear:function(){log.textContent='';return ''},
-    'sudo hire azwa':function(){confetti();go('#contact');return 'Permission granted. Opening contact...'}
+  function ext(url){window.open(url,'_blank','noopener');return 'Opening '+url}
+  function L(){return [].join.call(arguments,'\n')}
+  var links={'agendaprestasi':'https://github.com/AZWALUWU/agendaprestasi','tokomini':'https://toko-mini.pages.dev/','edgelink':'https://edgelink-01a.pages.dev/','pex':'https://pex-3j5.pages.dev/','taskflow':'https://kanban-board-5ka.pages.dev/','archadvisor':'https://github.com/AZWALUWU/arch-advisor','ecommerce':'https://github.com/AZWALUWU/E-Commerce-Microservices','serverless':'https://github.com/AZWALUWU/serverless-pipeline','roadmap':'https://github.com/AZWALUWU/cloud-engineering-roadmap'};
+  var files={
+    'about.txt':L('Azwa Luwu: full-stack engineer, NOC technician and system administrator.','Freelancing since January 2024. Based in Padang, Indonesia.'),
+    'contact.txt':L('email    azwaluwu.work@gmail.com','github   github.com/AZWALUWU','linkedin linkedin.com/in/azwa-luwu'),
+    'education.txt':L('SMKN 1 Sawahlunto, graduated 2025','Computer and Network Engineering (TKJ)'),
+    'badi.log':L('BaDi (Bantu Digital), Mar 2025 to Feb 2026. Founder and CTO.','61 SMB clients in 11 months. Led 5 remote teammates.'),
+    'noc.log':L('NOC technician, Apr 2026 to present.','7 MikroTik x86 servers. 600+ PPPoE customers restored.','1,000+ suspicious events blocked.'),
+    'support.log':L('IT support and sysadmin, Jan 2024 to present.','59 school computers. 18 laptops. 21 VPS servers. 99% servers kept running.'),
+    'intern.log':L('Data entry intern, PT Global One Solusindo, Aug 2024 to Jan 2025.','60+ records automated: about 1 hour down to 1-3 minutes.')
   };
-  function run(v){v=v.trim().toLowerCase().replace(/\s+/g,' ');if(!v)return;print(v,true);var out=Object.prototype.hasOwnProperty.call(cmds,v)?cmds[v]():'command not found: '+v+' (try help)';if(out)print(out)}
+  var groups={network:'MikroTik RouterOS, TCP/IP, Cisco basics, FTTH, PPPoE, DNS, DHCP, VLAN, cabling, Wi-Fi',web:'React, Next.js, TypeScript, Tailwind CSS, shadcn/ui, TanStack Start, Hono, Zod, Supabase, Cloudflare',server:'Linux, Windows Server, Proxmox VE, VPS, Apache, Nginx, WordPress, n8n, AWS fundamentals',devops:'Docker, Compose, Kubernetes, Terraform, GitHub Actions, LocalStack, Prometheus, Grafana',security:'Winbox, firewall rules, IP blocking, rate limiting, log analysis, Sentry, PostHog',ai:'Agentic programming, prompt engineering, AI debugging, output verification'};
+  var helpText=L(
+    'PROFILE   whoami about neofetch stats location languages',
+    'CAREER    experience badi noc support intern education leadership certs',
+    'SKILLS    skills  skills <network|web|server|devops|security|ai>',
+    'PROJECTS  projects  open <name>',
+    'FILES     ls  cat <file>  pwd  cd <section>',
+    'CONTACT   contact email copy whatsapp linkedin github hire',
+    'NETWORK   ping traceroute ifconfig firewall uptime   (simulated)',
+    'DEVOPS    docker kubectl terraform git log deploy    (simulated)',
+    'FUN       game matrix coffee joke banner theme motion',
+    'SHELL     echo date history clear exit',
+    'Tip: arrow keys recall commands, Tab completes.');
+  var cmds={
+    help:function(){return helpText},
+    whoami:function(){return 'Azwa Luwu: full-stack engineer, NOC technician and system administrator in Padang.'},
+    about:function(){return files['about.txt']},
+    neofetch:function(){return L('azwa@padang','-----------','Role:   Full-stack / NOC / SysAdmin','Since:  January 2024','OS:     Linux, Windows Server, RouterOS','Stack:  React, TypeScript, Cloudflare, Supabase','Infra:  Proxmox, Docker, Terraform, Kubernetes','Lang:   English C1 (EF SET)')},
+    stats:function(){return L('61 SMB clients      600+ PPPoE restored','1,000+ blocked      59 computers','21 VPS servers      7 MikroTik servers')},
+    location:function(){return 'Padang, West Sumatra, Indonesia'},
+    languages:function(){return 'English: C1, reading and listening (EF SET).'},
+    experience:function(){go('#experience');return L('noc      NOC technician (Apr 2026 to present)','support  IT support and sysadmin (Jan 2024 to present)','badi     Founder and CTO (Mar 2025 to Feb 2026)','intern   Data entry (Aug 2024 to Jan 2025)')},
+    badi:function(){return files['badi.log']},noc:function(){return files['noc.log']},support:function(){return files['support.log']},intern:function(){return files['intern.log']},
+    education:function(){return files['education.txt']},
+    leadership:function(){return L('IT Team Lead, Student Council (OSIS): 3-member team, 30+ designs.','Member, Future Leaders.')},
+    certs:function(){go('#credentials');return [].map.call($$('.cert strong'),function(c){return '✓ '+c.textContent}).join('\n')},
+    skills:function(a){if(!a){go('#skills');return 'Groups: '+Object.keys(groups).join(', ')+'\nExample: skills web'}return Object.prototype.hasOwnProperty.call(groups,a)?groups[a]:'Unknown group: '+a},
+    projects:function(){go('#projects');return 'open <name>:\n'+Object.keys(links).join('  ')},
+    open:function(a){return Object.prototype.hasOwnProperty.call(links,a)?ext(links[a]):'Usage: open <name>\n'+Object.keys(links).join('  ')},
+    ls:function(){return Object.keys(files).join('  ')},
+    cat:function(a){return Object.prototype.hasOwnProperty.call(files,a)?files[a]:'Usage: cat <file>. Try ls.'},
+    pwd:function(){return '/home/azwa/portfolio'},
+    cd:function(a){var s=['projects','play','experience','skills','credentials','contact'];if(s.indexOf(a)>-1){go('#'+a);return 'Moved to '+a}if(!a||a==='~'||a==='..'){scrollTo(0,0);return 'Back to top'}return 'Sections: '+s.join('  ')},
+    contact:function(){go('#contact');return files['contact.txt']},
+    email:function(){return 'azwaluwu.work@gmail.com'},
+    copy:function(){go('#contact');$('#copyBtn').click();return 'Copying email...'},
+    whatsapp:function(){return ext('https://wa.me/6283809714022')},
+    linkedin:function(){return ext('https://www.linkedin.com/in/azwa-luwu')},
+    github:function(){return ext('https://github.com/AZWALUWU')},
+    hire:function(){return 'Permission denied. Try: sudo hire azwa'},
+    'sudo hire azwa':function(){confetti();go('#contact');return 'Permission granted. Opening contact...'},
+    sudo:function(){return 'Only one sudo command works here: sudo hire azwa'},
+    ping:function(){var n=0,id=setInterval(function(){print('64 bytes from azwa: seq='+(++n)+' time='+(8+Math.random()*9).toFixed(1)+' ms (simulated)');if(n===4)clearInterval(id)},350);return 'PING azwa.padang'},
+    traceroute:function(){return L('(simulated)','1  your-device','2  fiber-ont','3  mikrotik.padang','4  cloudflare.edge','5  azwaluwu.github.io')},
+    ifconfig:function(){return L('(simulated)','ether1  192.0.2.10/24  UP','wg0     198.51.100.2/32  UP')},
+    firewall:function(){return L('(simulated)','0  accept  established,related','1  drop    blocked-ip-segments','2  drop    rate-limit-exceeded','3  drop    invalid')},
+    uptime:function(){var s=Math.round(performance.now()/1000);return 'You have been here '+Math.floor(s/60)+' min '+s%60+' s.'},
+    docker:function(){return L('(simulated)','CONTAINER    STATUS','portfolio    Up','prometheus   Up','grafana      Up')},
+    kubectl:function(){return L('(simulated)','NAME            READY  STATUS','orders-api      1/1    Running','payments-api    1/1    Running')},
+    terraform:function(){return L('(simulated)','Apply complete! 0 added, 0 changed, 0 destroyed.')},
+    'git log':function(){return L('(highlights from CV)','2026-04  start NOC technician work','2025-03  found BaDi','2024-08  data entry internship','2024-01  first freelance work')},
+    deploy:function(){var s=['building...','testing...','deploying...','done (simulated).'],n=0,id=setInterval(function(){print(s[n++]);if(n===s.length)clearInterval(id)},400);return 'Starting deploy'},
+    game:function(){go('#play');return 'Good luck. Block the red packets.'},
+    matrix:function(){var n=0,id=setInterval(function(){var r='';for(var i=0;i<28;i++)r+='01アイウエ'[Math.random()*6|0];print(r);if(++n===12){clearInterval(id);print('Wake up, admin.')}},90);return ''},
+    coffee:function(){return L('   ( (','    ) )','  ........','  |      |]','  \\      /',"   `----'",'Coffee served.')},
+    joke:function(){var j=['There are 10 kinds of people: those who read binary and those who do not.','I would tell you a UDP joke, but you might not get it.','It is always DNS.','A TCP joke: do you want to hear it? Yes? OK, sending it.'];return j[Math.random()*j.length|0]},
+    banner:function(){return L('  ▄▀█ ▀█ █ █ █ ▄▀█','  █▀█ █▄ ▀▄▀▄▀ █▀█')},
+    theme:function(a){var cur=root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(a&&a!=='dark'&&a!=='light')return 'Usage: theme [dark|light]';if(a!==cur)$('#themeBtn').click();return 'Theme: '+root.dataset.theme},
+    motion:function(){$('#motionBtn').click();return paused?'Animations paused.':'Animations resumed.'},
+    echo:function(a,raw){return raw},
+    date:function(){return new Date().toString()},
+    history:function(){return hist.map(function(h,i){return (i+1)+'  '+h}).join('\n')},
+    clear:function(){log.textContent='';return ''},
+    exit:function(){return 'There is no exit. Try: cd contact'}
+  };
+  function has(k){return Object.prototype.hasOwnProperty.call(cmds,k)}
+  function run(v){
+    v=v.trim().replace(/\s+/g,' ');if(!v)return;print(v,true);hist.push(v);hi=hist.length;
+    var low=v.toLowerCase(),sp=low.indexOf(' '),name=sp<0?low:low.slice(0,sp),arg=sp<0?'':low.slice(sp+1),raw=sp<0?'':v.slice(sp+1);
+    var out=has(low)?cmds[low]('',''):has(name)&&name.indexOf(' ')<0?cmds[name](arg,raw):'command not found: '+v+' (try help)';
+    if(out)print(out);
+  }
   $('#shellForm').onsubmit=function(e){e.preventDefault();var i=$('#cmd');run(i.value);i.value=''};
+  $('#cmd').addEventListener('keydown',function(e){
+    if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();hi=Math.max(0,Math.min(hist.length,hi+(e.key==='ArrowUp'?-1:1)));this.value=hist[hi]||''}
+    else if(e.key==='Tab'&&!e.shiftKey&&this.value){var v=this.value.toLowerCase(),m=Object.keys(cmds).filter(function(k){return k.indexOf(v)===0&&k!==v});if(m.length){e.preventDefault();if(m.length===1)this.value=m[0];else print(m.join('  '))}}
+  });
   $$('.cmds button').forEach(function(b){b.onclick=function(){run(b.textContent)}});
   print('Welcome. Tap a command below or type help.');
 
@@ -435,103 +476,6 @@ nav a.on{color:var(--accent);font-weight:600}
     function fallback(){var r=document.createRange();r.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(r);done('Selected, press copy')}
     try{navigator.clipboard.writeText(el.textContent).then(function(){done('Copied')},fallback)}catch(e){fallback()}
   };
-})();
-</script>
-<script>
-(function(){
-  var root=document.documentElement,$=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function el(tag,text,cls){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
-  function btn(text,fn,cls){var b=el('button',text,cls||'btn');b.type='button';b.onclick=fn;return b}
-  function press(node,fn,label){node.classList.add('tap');node.tabIndex=0;node.setAttribute('role','button');if(label)node.setAttribute('aria-label',label);node.addEventListener('click',fn);node.addEventListener('keydown',function(e){if(e.target===node&&(e.key==='Enter'||e.key===' ')){e.preventDefault();fn(e)}})}
-
-  // shared bottom sheet
-  var sheet=el('dialog'),body=el('div');
-  var close=btn('×',function(){sheet.close()},'x');close.setAttribute('aria-label','Close');
-  sheet.append(close,body);document.body.append(sheet);
-  sheet.addEventListener('click',function(e){if(e.target===sheet)sheet.close()});
-  function open(title){body.textContent='';var h=el('h3',title);h.id='sheetTitle';sheet.setAttribute('aria-labelledby',h.id);body.append(h);if(!sheet.open)sheet.showModal();return body}
-  function jump(node){sheet.close();node.hidden=false;node.classList.add('in');node.scrollIntoView({block:'center'});if(!reduce&&node.animate)node.animate([{outline:'3px solid var(--ok)'},{outline:'3px solid transparent'}],1600)}
-
-  // skills and logos: show where each one was used, found in the page text
-  var sources=$$('.card').map(function(c){return {n:$('h3',c).textContent,t:c.textContent,e:c}}).concat($$('.job').map(function(j){return {n:$('h3',j).textContent,t:j.textContent,e:j}}));
-  function skill(name){
-    var key=name.replace(/\s*\(.*\)/,'').replace(/ (RouterOS|VE|fundamentals|basics)$/,'').trim();
-    var re=new RegExp('(^|[^A-Za-z])'+key.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')+'($|[^A-Za-z])','i');
-    var hits=sources.filter(function(s){return re.test(s.t)}),b=open(name);
-    b.append(el('p',hits.length?'Mentioned in:':'Part of my toolkit, listed on my CV.'));
-    var row=el('div',null,'row');hits.forEach(function(h){row.append(btn(h.n,function(){$('.filters button').click();jump(h.e)}))});b.append(row);
-  }
-  $$('.chips li').forEach(function(li){var c=el('button',null,'chip');c.type='button';while(li.firstChild)c.append(li.firstChild);li.append(c);li.className='wrapchip';c.onclick=function(){skill(c.textContent)}});
-  $$('.marquee li').forEach(function(li){li.onclick=function(){skill(li.textContent)}});
-
-  // stat cards: tap for the story behind the number
-  var stories=['Founder and CTO of BaDi, Mar 2025 to Feb 2026, as the sole technical owner.','Authentication log analysis with AI assistance: recovery in 1-2 hours instead of hours or days.','Firewall rules, IP segment blocking, rate limiting and 20-character passwords.','2 classrooms, with the work cut from about 2 days to 1.','Apache, Nginx, WordPress and n8n on Hostinger.','Winbox and RSC templates: about 3 hours down to 30-60 minutes.'];
-  $$('.stats li').forEach(function(li,i){
-    var more=el('span','Tap for the story +','more');li.append(more);
-    press(li,function(){var on=li.classList.toggle('open');li.setAttribute('aria-expanded',on);more.textContent=on?stories[i]:'Tap for the story +'});
-    li.setAttribute('aria-expanded','false');
-  });
-
-  // timeline: expand, collapse, and a line that fills while scrolling
-  $$('.job').forEach(function(j){
-    var n=$$('li',j).length;if(n<3)return;j.classList.add('closed');
-    function label(){var c=j.classList.contains('closed');t.textContent=c?'Show all '+n+' achievements ↓':'Show less ↑';t.setAttribute('aria-expanded',!c)}
-    var t=btn('',function(){j.classList.toggle('closed');label();fill()},'toggle');j.append(t);label();$('h3',j).onclick=function(){t.click()};
-  });
-  var line=$('.timeline');
-  function fill(){var r=line.getBoundingClientRect();line.style.setProperty('--fill',Math.max(0,Math.min(r.height-8,innerHeight*.65-r.top))+'px')}
-
-  // project cards: details plus small simulated demos
-  var demos={
-    'EdgeLink':function(d){var i=el('input');i.value='https://example.com/a/very/long/link';i.setAttribute('aria-label','Long URL');var o=el('p');d.append(i,btn('Shorten',function(){var h=0,s=i.value;for(var k=0;k<s.length;k++)h=(h*31+s.charCodeAt(k))>>>0;o.textContent=s?'Sample result: short.link/'+h.toString(36).slice(0,6):'Type a link first.'},'btn primary'),o)},
-    'TaskFlow':function(d){var g=el('div',null,'kan'),cols=['To do','Doing','Done'].map(function(n){var c=el('div',n);g.append(c);return c});['Crimp cable','Write script','Deploy'].forEach(function(n){var at=0,b=btn(n,function(){at=(at+1)%3;cols[at].append(b);b.focus()},'');cols[0].append(b)});d.append(el('p','Tap a card to move it.'),g)},
-    'Toko Mini':function(d){var cart={},o=el('p','Cart is empty.'),r=el('div',null,'row');['Rice','Eggs','Coffee'].forEach(function(n){r.append(btn('+ '+n,function(){cart[n]=(cart[n]||0)+1;o.textContent='WhatsApp order preview: '+Object.keys(cart).map(function(k){return cart[k]+'x '+k}).join(', ')}))});d.append(r,o)},
-    'PeX':function(d){var v=[30,55,20,70],c=el('div',null,'bars'),o=el('p');function draw(){c.textContent='';var m=Math.max.apply(null,v);v.forEach(function(x){var i=el('i');i.style.height=x/m*100+'%';c.append(i)});o.textContent='Sample total: '+v.reduce(function(a,b){return a+b})+'k'}d.append(btn('+ Add expense',function(){v.push(10+Math.round(Math.random()*80));if(v.length>10)v.shift();draw()},'btn primary'),c,o);draw()}
-  };
-  $$('.card').forEach(function(card){
-    var name=$('h3',card).textContent,th=$('.thumb',card);
-    var h=el('button',demos[name]?'▶ Try demo':'Details','hint');h.type='button';h.setAttribute('aria-label',(demos[name]?'Try demo of ':'Details of ')+name);th.append(h);
-    th.addEventListener('click',function(){
-      var b=open(name);b.append(el('p',$('.body p',card).textContent),$('.tags',card).cloneNode(true),$('.links',card).cloneNode(true));
-      $$('.links,.tags',b).forEach(function(x){x.style.marginTop='.8rem'});
-      if(demos[name]){var d=el('div',null,'demo');d.append(el('strong','Mini demo (simulation, not the real app)'));demos[name](d);b.append(d)}
-    });
-  });
-
-  // command palette
-  var pal=el('dialog'),q=el('input'),list=el('div');q.id='q';q.placeholder='Search sections and actions';q.setAttribute('aria-label',q.placeholder);list.id='list';
-  var px=btn('×',function(){pal.close()},'x');px.setAttribute('aria-label','Close');
-  pal.setAttribute('aria-label','Quick menu');pal.append(px,el('h3','Quick menu'),q,list);document.body.append(pal);
-  pal.addEventListener('click',function(e){if(e.target===pal)pal.close()});
-  function go(id){return function(){$(id).scrollIntoView()}}
-  var acts=[['🚀 Projects',go('#projects')],['🎮 Play firewall game',go('#play')],['💼 Experience',go('#experience')],['🧰 Skills',go('#skills')],['🏅 Credentials',go('#credentials')],['✉️ Contact',go('#contact')],['🌓 Switch theme',function(){$('#themeBtn').click()}],['⏯️ Pause or resume animations',function(){$('#motionBtn').click()}],['📋 Copy email',function(){$('#contact').scrollIntoView();$('#copyBtn').click()}],['⬆️ Back to top',function(){scrollTo(0,0)}]];
-  function render(){list.textContent='';acts.filter(function(a){return a[0].toLowerCase().indexOf(q.value.toLowerCase())>-1}).forEach(function(a){list.append(btn(a[0],function(){pal.close();a[1]()},''))})}
-  q.oninput=render;q.onkeydown=function(e){if(e.key==='Enter'&&list.firstChild){e.preventDefault();list.firstChild.click()}};
-  function palette(){if(sheet.open)return;q.value='';render();if(!pal.open)pal.showModal()}
-  addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();palette()}});
-  var fab=btn('⚡',palette,'fab');fab.setAttribute('aria-label','Open quick menu');
-  var up=btn('↑',function(){scrollTo(0,0)},'fab up');up.setAttribute('aria-label','Back to top');up.hidden=true;document.body.append(fab,up);
-
-  // message composer: opens the visitor's own mail or WhatsApp app
-  var box=el('div',null,'composer'),nm=el('input'),msg=el('textarea'),note=el('p');nm.placeholder='Your name';nm.setAttribute('aria-label','Your name');msg.placeholder='What do you need help with?';msg.setAttribute('aria-label','Message');msg.rows=3;note.setAttribute('aria-live','polite');
-  function text(){if(!msg.value.trim()){note.textContent='Write a short message first.';msg.focus();return null}note.textContent='';return encodeURIComponent('Hi Azwa, '+(nm.value.trim()?'this is '+nm.value.trim()+'. ':'')+msg.value.trim())}
-  var row=el('div',null,'row');row.style.justifyContent='center';
-  row.append(btn('Send by WhatsApp',function(){var t=text();if(t)window.open('https://wa.me/6283809714022?text='+t,'_blank','noopener')},'btn primary'),btn('Send by email',function(){var t=text();if(t)location.href='mailto:azwaluwu.work@gmail.com?subject=Project%20enquiry&body='+t}));
-  var chips=el('div',null,'row');['Web app','MikroTik setup','Server help'].forEach(function(t){chips.append(btn(t,function(){msg.value='I need help with: '+t+'. ';msg.focus()}))});
-  box.append(chips,nm,msg,row,note);$('.contact').append(box);
-
-  // avatar, headings, ripple, scroll spy
-  var av=$('.avatar'),turn=0;press(av,function(){turn+=360;av.style.transform='rotate('+turn+'deg)'},'Spin portrait');
-  if(!reduce&&'IntersectionObserver' in window){
-    var glyph='01<>/#$%&';
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var h=e.target,s=h.dataset.t,i=0;if(root.classList.contains('paused'))return;var id=setInterval(function(){i+=.5;h.textContent=s.split('').map(function(c,k){return k<i||c===' '?c:glyph[Math.random()*glyph.length|0]}).join('');if(i>=s.length){h.textContent=s;clearInterval(id)}},30)})});
-    $$('.head h2').forEach(function(h){h.dataset.t=h.textContent;h.setAttribute('aria-label',h.textContent);io.observe(h)});
-  }
-  addEventListener('pointerdown',function(e){if(reduce||root.classList.contains('paused'))return;var r=el('span',null,'ripple');r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';(e.target.closest('dialog')||document.body).append(r);setTimeout(function(){r.remove()},600)});
-  var links=$$('nav a');
-  function onScroll(){fill();up.hidden=scrollY<600;var cur=null;links.forEach(function(a){if($(a.getAttribute('href')).getBoundingClientRect().top<innerHeight*.4)cur=a});links.forEach(function(a){a.classList.toggle('on',a===cur)})}
-  addEventListener('scroll',onScroll,{passive:true});onScroll();
 })();
 </script>
 </body>
