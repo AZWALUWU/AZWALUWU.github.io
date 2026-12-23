@@ -155,7 +155,8 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 calc(1.5rem + env(safe-
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes slide{0%,25%{transform:none}55%,80%{transform:translateX(92px)}}
 .paused *{animation-play-state:paused!important}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .reveal{opacity:1;translate:none}.pkt{display:none}}
+#motionBtn[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}html{scroll-behavior:auto}.js .reveal{opacity:1;translate:none}.card{transform:none!important}}
 @media print{.js .reveal{opacity:1;translate:none}}
 </style>
 </head>
@@ -269,11 +270,12 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 calc(1.5rem + env(safe-
     try{localStorage.setItem('azwa-theme',root.dataset.theme)}catch(e){}
   };
   var paused=false, topo=$('.topo');
-  if(reduce)$$('svg.topo,svg.art').forEach(function(s){s.pauseAnimations()});
-  $('#motionBtn').onclick=function(){
-    paused=!paused; root.classList.toggle('paused',paused); this.setAttribute('aria-pressed',paused);
+  function setPaused(v){
+    paused=v; root.classList.toggle('paused',paused); $('#motionBtn').setAttribute('aria-pressed',paused);
     $$('svg.topo,svg.art').forEach(function(s){if(paused)s.pauseAnimations();else s.unpauseAnimations()});
-  };
+  }
+  $('#motionBtn').onclick=function(){setPaused(!paused);try{localStorage.setItem('azwa-paused',paused?'1':'0')}catch(e){}};
+  try{if(localStorage.getItem('azwa-paused')==='1')setPaused(true)}catch(e){}
   addEventListener('scroll',function(){var m=root.scrollHeight-innerHeight;$('#progress').style.width=(m?scrollY/m*100:0)+'%'},{passive:true});
 
   function count(el){
@@ -316,7 +318,7 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 calc(1.5rem + env(safe-
     hero.addEventListener('pointermove',at);hero.addEventListener('pointerdown',at);hero.addEventListener('pointerleave',function(){m={x:-999,y:-999}});
     if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting}).observe(hero);
     var lastW=0;addEventListener('resize',function(){if(innerWidth!==lastW){lastW=innerWidth;size()}});lastW=innerWidth;size();
-    if(!reduce)(function tick(){if(!paused&&seen){pts.forEach(function(p){p.x+=p.a*.6;p.y+=p.b*.6;if(p.x<0||p.x>c.w)p.a*=-1;if(p.y<0||p.y>c.h)p.b*=-1});draw()}requestAnimationFrame(tick)})();
+    (function tick(){if(!paused&&seen){pts.forEach(function(p){p.x+=p.a*.6;p.y+=p.b*.6;if(p.x<0||p.x>c.w)p.a*=-1;if(p.y<0||p.y>c.h)p.b*=-1});draw()}requestAnimationFrame(tick)})();
   })();
 
   // confetti

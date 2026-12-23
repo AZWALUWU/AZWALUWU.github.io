@@ -8,7 +8,7 @@ Personal portfolio of Azwa Luwu, full-stack engineer, NOC technician and system 
 
 - A single static `index.html` with its CSS, JavaScript and SVG illustrations inline
 - Icons from Lucide (ISC) and Simple Icons (CC0), embedded as inline SVG
-- Light and dark themes, pausable animations, reduced-motion support
+- Light and dark themes, pausable animations, reduced-motion support (gentle animations keep running; confetti, tilt and smooth scroll are turned off)
 
 ## Run locally
 
